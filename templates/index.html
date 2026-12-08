@@ -212,6 +212,36 @@
   }
   .hp-cta-box > * { position: relative; }
 
+  /* Playing career collage */
+  .hp-collage-section { padding-bottom: 6rem; }
+  /* Taped prints: white-bordered photos, slightly tilted, staggered up/down like a zipper */
+  .hp-board {
+    background: #8F9196; border-radius: 4px;
+    padding: 3.5rem 3rem 8rem;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; align-items: start;
+  }
+  .hp-print {
+    position: relative; margin: 0; background: #fff; padding: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 16px 32px rgba(0,0,0,0.22);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .hp-print img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .hp-print::before {
+    content: ''; position: absolute; top: -12px; left: 50%; width: 92px; height: 26px;
+    background: rgba(232,135,90,0.88); transform: translateX(-50%) rotate(-2deg);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  }
+  .hp-print.p1 { transform: rotate(-4deg); }
+  .hp-print.p2 { transform: translateY(5rem) rotate(4deg); }
+  .hp-print.p2::before { left: 46%; transform: translateX(-50%) rotate(3deg); }
+  .hp-print.p3 { transform: rotate(-3deg); }
+  .hp-print.p3::before { left: 40%; transform: translateX(-50%) rotate(-4deg); }
+  .hp-print:hover { z-index: 2; box-shadow: 0 4px 8px rgba(0,0,0,0.2), 0 24px 44px rgba(0,0,0,0.28); }
+  .hp-print.p1:hover { transform: rotate(-4deg) translateY(-6px); }
+  .hp-print.p2:hover { transform: translateY(calc(5rem - 6px)) rotate(4deg); }
+  .hp-print.p3:hover { transform: rotate(-3deg) translateY(-6px); }
+  @media (prefers-reduced-motion: reduce) { .hp-print { transition: none; } }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 1080px) {
     .hp-grid { grid-template-columns: repeat(2, 1fr); }
@@ -231,6 +261,14 @@
     .hp-pillars, .hp-exp { grid-template-columns: 1fr; }
     .hp-cta-band { padding: 0 1.25rem; margin-top: 4.5rem; }
     .hp-cta-box { padding: 1.5rem; }
+    .hp-collage-section { padding-bottom: 4.5rem; }
+    /* Phones: prints stack and alternate left/right, like the reference */
+    .hp-board { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.25rem 2.75rem; }
+    .hp-print { width: 80%; }
+    .hp-print.p1 { justify-self: start; }
+    .hp-print.p2 { justify-self: end; transform: rotate(4deg); }
+    .hp-print.p3 { justify-self: start; }
+    .hp-print.p2:hover { transform: rotate(4deg) translateY(-6px); }
   }
   @media (max-width: 560px) {
     .hp-grid { grid-template-columns: 1fr; }
@@ -393,6 +431,27 @@
   <div class="hp-cta-box">
     <a href="/connect" class="hp-btn gold">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
     <a href="https://www.linkedin.com/in/kyle-l-flynn/" target="_blank" rel="noopener" class="hp-btn ghost">LinkedIn</a>
+  </div>
+</section>
+
+<!-- PLAYING CAREER COLLAGE -->
+<section class="hp-section hp-collage-section" aria-labelledby="careerTitle">
+  <div class="hp-head">
+    <div>
+      <p class="hp-kicker">On the field</p>
+      <h2 class="hp-title" id="careerTitle">Playing career</h2>
+    </div>
+  </div>
+  <div class="hp-board">
+    <figure class="hp-print p1">
+      <img src="{{ url_for('static', filename='img/home/career/fielding_throw.jpg') }}" alt="Kyle Flynn, No. 7, throwing across the infield in Concordia's road grays" loading="lazy" style="object-position: 62% 50%;">
+    </figure>
+    <figure class="hp-print p2">
+      <img src="{{ url_for('static', filename='img/home/career/infield_throw.jpg') }}" alt="Kyle Flynn making a throw from the infield for Concordia University Wisconsin" loading="lazy" style="object-position: 50% 30%;">
+    </figure>
+    <figure class="hp-print p3">
+      <img src="{{ url_for('static', filename='img/home/career/at_bat.jpg') }}" alt="Kyle Flynn swinging at a pitch during a home game for Concordia" loading="lazy" style="object-position: 70% 60%;">
+    </figure>
   </div>
 </section>
 {% endblock %}
