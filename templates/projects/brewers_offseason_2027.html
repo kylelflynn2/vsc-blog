@@ -57,6 +57,8 @@
     .br-deadline .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--br-gold); box-shadow: 0 0 0 4px rgba(255,197,47,0.2); }
     .br-mast-img { margin: 0; border-radius: 4px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.12); }
     .br-mast-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .br-mast-credit { font-size: 0.66rem; line-height: 1.4; color: rgba(255,255,255,0.55); padding: 0.45rem 0.7rem; }
+    .br-mast-credit a { color: inherit; }
 
     /* ── KPI STRIP ── */
     .br-kpis { background: var(--br-navy-2); color: #fff; border-top: 1px solid rgba(255,255,255,0.08); }
@@ -238,7 +240,8 @@
             <div class="br-deadline"><span class="dot" aria-hidden="true"></span>CBA expires Dec. 1, 11:59 p.m. ET</div>
         </div>
         <figure class="br-mast-img">
-            <img src="{{ url_for('static', filename='img/brewers/header.jpg') }}" alt="Milwaukee Brewers ball-in-glove logo over a blurred view of the ballpark">
+            <img src="{{ url_for('static', filename='img/brewers/american_family_field.jpg') }}" alt="American Family Field, home of the Milwaukee Brewers, under a blue sky">
+            <figcaption class="br-mast-credit">American Family Field. Photo: DiscoA340 / <a href="https://commons.wikimedia.org/wiki/File:American_Family_Field_(October_2023)_03.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</figcaption>
         </figure>
     </div>
 </header>

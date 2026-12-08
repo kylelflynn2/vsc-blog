@@ -14,7 +14,7 @@
       "Free Agency"
     ],
     "category": "baseball",
-    "image": "/static/img/brewers/header.jpg",
+    "image": "/static/img/brewers/american_family_field.jpg",
     "league": "MLB",
     "team": "Brewers"
   },
@@ -33,7 +33,7 @@
       "2027 Offseason"
     ],
     "category": "hockey",
-    "image": "/static/img/blackhawks/bedard_home.jpg",
+    "image": "/static/img/blackhawks/bedard_card.jpg",
     "league": "NHL",
     "team": "Blackhawks"
   },
@@ -51,7 +51,7 @@
       "Pitch Discipline"
     ],
     "category": "baseball",
-    "image": "/static/img/jordan_walker.jpg",
+    "image": "/static/img/jordan_walker_2025.jpg",
     "league": "MLB",
     "team": "Cardinals"
   },
@@ -70,7 +70,7 @@
       "Payroll Analysis"
     ],
     "category": "baseball",
-    "image": "/static/img/yankee_stadium.jpg",
+    "image": "/static/img/yankee_stadium_2010.jpg",
     "league": "MLB",
     "team": "Yankees"
   }

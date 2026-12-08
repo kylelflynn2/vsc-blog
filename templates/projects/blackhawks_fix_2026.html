@@ -507,7 +507,7 @@
     .hk-sources[open] summary::after { content: '−'; }
     .hk-sources ol { columns: 2; column-gap: 2rem; margin: 0 0 1.5rem; padding-left: 1.4rem; }
     .hk-sources li { font-family: var(--hk-sans) !important; font-size: 0.8rem !important; line-height: 1.5 !important; color: var(--hk-muted) !important; margin-bottom: 0.35rem; break-inside: avoid; }
-    .hk-credits { font-size: 0.75rem; line-height: 1.6; color: var(--hk-muted); padding-bottom: 3rem; }
+    .hk-credits { font-family: var(--hk-sans) !important; font-size: 0.75rem !important; line-height: 1.6 !important; color: var(--hk-muted) !important; padding-bottom: 3rem; }
     .hk-credits a { color: inherit; }
 
     @media (max-width: 1000px) {
@@ -548,7 +548,7 @@
 
 <!-- HERO -->
 <header class="hk-hero hk-hero--side">
-    <img class="hk-hero-img" src="{{ url_for('static', filename='img/blackhawks/header_podium.jpg') }}" alt="A Blackhawks executive speaking at a podium microphone in front of a red backdrop">
+    <img class="hk-hero-img" src="{{ url_for('static', filename='img/blackhawks/hero_bedard.jpg') }}" alt="Connor Bedard skating in the Blackhawks white road jersey">
     <div class="hk-hero-inner">
         <div class="hk-kicker">
             <span class="hk-chip red">Hockey Operations</span>
@@ -672,8 +672,8 @@
             <p>In March of 2026, Chicago traded Connor Murphy (March 2), Jason Dickinson and Colton Dach (March 4) and Nick Foligno (March 6) within five days, a group Blashill called “great role models” for the young players, according to SI. The team’s record was 23-28-10 after the Dickinson trade, and it finished 29-39-14, which works out to 6-11-4 over its last 21 games without those veterans. I believe that stretch showed the front office what the young group would look like without veteran leadership around it. And that group was underwhelming. So why did we think things would magically change this season without replacing those veterans?</p>
 
             <figure class="hk-figure">
-                <img src="{{ url_for('static', filename='img/blackhawks/dickinson_warmups.jpg') }}" alt="Jason Dickinson, wearing number 16 with an alternate captain A, setting out pucks before warmups as Blackhawks teammates take the ice" loading="lazy" style="object-position: 46% 30%;">
-                <figcaption>Jason Dickinson heads out for warmups. Chicago traded him, Colton Dach, Connor Murphy and Nick Foligno within five days in March 2026.</figcaption>
+                <img src="{{ url_for('static', filename='img/blackhawks/dickinson.jpg') }}" alt="Jason Dickinson, number 16, skating for the Blackhawks against Seattle" loading="lazy" style="object-position: 50% 25%;">
+                <figcaption>Jason Dickinson. Chicago traded him, Colton Dach, Connor Murphy and Nick Foligno within five days in March 2026.</figcaption>
             </figure>
 
             <p>In the offseason, the Blackhawks signed Patrick Kane to add the veteran leadership this team lacked at the end of last season. Kane had the option to sign with the Buffalo Sabres, his hometown team, but decided to return to Chicago. Without him, Chicago would have entered this season with Anton Frondell and Roman Kantserov as its two big forward additions, even though Frondell played only 12 games at the end of last season. Connor Bedard, coach Jeff Blashill and the rest of the organization came into this season expecting to compete for a playoff spot. Kyle Davidson truly believed these young players, most with little NHL experience, were ready to take the next step without much veteran help beyond Kane.</p>
@@ -682,7 +682,7 @@
             <p>I did not believe they were ready, and I was surprised by Davidson’s plan. The only evidence for it was the hot start in 2025-26, and that start did not last. Chicago is 7-14-2 through its first 23 games, and these young players have proven that they are talented but not quite ready to win without veteran help. Even Davidson has finally acknowledged it. “Could we have benefited from one more veteran? It’s very possible we may have,” he said, according to Chicago Hockey Now.</p>
 
             <figure class="hk-figure">
-                <img src="{{ url_for('static', filename='img/blackhawks/press_conference.jpg') }}" alt="A Blackhawks front-office executive speaking at a press conference in front of a team logo backdrop" loading="lazy" style="object-position: 50% 30%;">
+                <img src="{{ url_for('static', filename='img/blackhawks/united_center.jpg') }}" alt="The United Center during a Blackhawks game, seen from the upper level" loading="lazy" style="object-position: 50% 50%;">
                 <figcaption>The front office went into this season believing the young core was ready to take the next step without much veteran help.</figcaption>
             </figure>
         </section>
@@ -737,8 +737,8 @@
             <p>More help is coming. Ryan Roobroeck, a 2026 second-round pick, leads all Blackhawks prospects with 38 points in 21 games for Guelph, and was named the OHL’s Player of the Month for October, according to The Hockey News. Joel Svensson is second, with 32 points in 23 games in Sweden’s HockeyAllsvenskan. These are the prospects to watch this season.</p>
 
             <figure class="hk-figure">
-                <img src="{{ url_for('static', filename='img/blackhawks/roobroeck.jpg') }}" alt="Ryan Roobroeck, wearing number 25 with an alternate captain A, skating in a white OHL jersey" loading="lazy" style="object-position: 50% 30%;">
-                <figcaption>Ryan Roobroeck, a 2026 second-round pick, leads all Blackhawks prospects in points.</figcaption>
+                <img src="{{ url_for('static', filename='img/blackhawks/guelph_sleeman_centre.jpg') }}" alt="The Sleeman Centre in Guelph, Ontario, during a Guelph Storm game" loading="lazy" style="object-position: 50% 50%;">
+                <figcaption>The Sleeman Centre, home of the OHL’s Guelph Storm. Ryan Roobroeck, a 2026 second-round pick, leads all Blackhawks prospects in points.</figcaption>
             </figure>
 
             <div class="hk-table-wrap">
@@ -909,14 +909,14 @@
             <p>The other half of the plan is trading for a two-way center who takes the load off Bedard: the faceoffs, the defensive-zone coverage, the toughest matchups and the hard-nosed, gritty work it takes to win, so Bedard can use his elite shot and focus on scoring. Early in 2025-26 he had 44 points, including 19 goals, in 31 games, according to The Hockey Writers, a pace of roughly 116 points over 82 games. That is the production I believe he can sustain as a winger next to a two-way center who can distribute the puck.</p>
 
             <figure class="hk-figure">
-                <img src="{{ url_for('static', filename='img/blackhawks/bedard_road.jpg') }}" alt="Connor Bedard in the Blackhawks white road jersey, carrying the puck up ice" loading="lazy" style="object-position: 45% 35%;">
+                <img src="{{ url_for('static', filename='img/blackhawks/bedard_closeup.jpg') }}" alt="Connor Bedard in the Blackhawks white road jersey" loading="lazy" style="object-position: 50% 20%;">
                 <figcaption>Connor Bedard. Early in 2025-26 he was on a pace of roughly 116 points over 82 games.</figcaption>
             </figure>
 
             <p>Quinton Byfield is the center I would pursue this offseason. Los Angeles is 7-12 and near the bottom of the Western Conference, has the highest average age in the NHL at 31.02, and looks like a team that could be heading toward a rebuild. Byfield is 24, 6-foot-5 and 230 pounds, per Hockey-Reference, and plays a two-way game. His Corsi this season is 62.9% (+15.2 relative) in 18 games, after 53.4% last season, when he had 24 goals and 49 points. He fits Chicago’s timeline, he does not have a no-movement clause, and his contract runs through 2028-29 at $6.25 million a year, according to PuckPedia. His HockeyStats card backs it up: an 84% projected WAR, 87% even-strength offense, 68% defense and 87th-percentile competition as a first-line center.</p>
 
             <figure class="hk-figure">
-                <img src="{{ url_for('static', filename='img/blackhawks/byfield.png') }}" alt="Quinton Byfield of the Los Angeles Kings, wearing number 55 in the white road jersey, carrying the puck" loading="lazy" style="object-position: 45% 35%;">
+                <img src="{{ url_for('static', filename='img/blackhawks/byfield_kings.jpg') }}" alt="Quinton Byfield of the Los Angeles Kings, number 55, in the white road jersey" loading="lazy" style="object-position: 50% 30%;">
                 <figcaption>Quinton Byfield, Los Angeles Kings. The two-way center I would pursue this offseason.</figcaption>
             </figure>
 
@@ -1031,11 +1031,6 @@
 
             <p>The second pick is more of a toss-up between Sergei Skvortsov, Nazar Privalov, Dima Zhilkin and Jonah Neuenschwander. Daily Faceoff ranked Skvortsov second, Privalov third and Zhilkin fourth in October, with Neuenschwander seventh; TSN had Privalov second, Skvortsov fourth and Neuenschwander ninth in September. If Chicago ends up with the second pick, my first choice is Skvortsov. He is the top-ranked winger on Daily Faceoff’s list, which praises his speed, his shot and his ability to get open against professionals, and I believe his talent and skill set will make him a star in this league. He had 19 goals and 43 points in 52 MHL games last season, and this season he has 10 points in nine MHL games, two points in 11 KHL games with Torpedo Nizhny Novgorod and seven points in three games for Russia’s under-20 team, per Elite Prospects.</p>
 
-            <figure class="hk-figure">
-                <img src="{{ url_for('static', filename='img/blackhawks/skvortsov.jpg') }}" alt="Sergei Skvortsov celebrating a goal in a white and navy jersey" loading="lazy" style="object-position: 45% 30%;">
-                <figcaption>Sergei Skvortsov, my pick if Chicago ends up with the second overall selection.</figcaption>
-            </figure>
-
             <p>My second choice is Neuenschwander. He is already in his third season of professional hockey: he debuted in Switzerland’s National League with EHC Biel-Bienne in November 2024 at 15, and became the youngest player in league history to record a point in his debut, NHL.com reported. He has eight points in 21 NL games this season, per Tankathon. His skating stands out. “His skating is excellent for such a big forward,” said Jukka-Pekka Vuorinen, NHL Central Scouting’s director of European scouting, and Elite Prospects wrote that his speed and skating “already match if not surpass many of the older players around him.” At 6-foot-3, with that experience against men already, he has second-line center written all over him.</p>
 
             <figure class="hk-cards">
@@ -1066,8 +1061,8 @@
             <p class="hk-closing"><strong>Finally, the Blackhawks should schedule Jonathan Toews’ long-overdue jersey retirement ceremony, which should have happened already.</strong></p>
 
             <figure class="hk-figure">
-                <img src="{{ url_for('static', filename='img/blackhawks/toews.jpg') }}" alt="Jonathan Toews in his Blackhawks captain's jersey and cap, raising his arm to the United Center crowd" loading="lazy" style="object-position: 50% 25%;">
-                <figcaption>Jonathan Toews acknowledges the United Center crowd.</figcaption>
+                <img src="{{ url_for('static', filename='img/blackhawks/toews_captain.jpg') }}" alt="Jonathan Toews in the Blackhawks white jersey with the captain's C" loading="lazy" style="object-position: 70% 30%;">
+                <figcaption>Jonathan Toews, captain of three Stanley Cup champions.</figcaption>
             </figure>
         </section>
 
@@ -1200,6 +1195,17 @@
                 <li>TSN: potential 2027 free agents (Sept. 17)</li>
             </ol>
         </details>
+
+        <p class="hk-credits"><strong>Photo credits.</strong>
+            Header: Connor Bedard, Jenn G / <a href="https://commons.wikimedia.org/wiki/File:Bedard_12_14_(53402283651).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped.
+            Jason Dickinson: Jenn G / <a href="https://commons.wikimedia.org/wiki/File:Jason_Dickinson_Blackhawks.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped.
+            United Center: Hendrik Seis / <a href="https://commons.wikimedia.org/wiki/File:United_Center_-_Chicago_Blackhawks_03.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.
+            Sleeman Centre: Jfvoll / <a href="https://commons.wikimedia.org/wiki/File:Sleeman_Centre_-_Interior_2015.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.
+            Connor Bedard: Jenn G / <a href="https://commons.wikimedia.org/wiki/File:Connor_Bedard_(534004210941).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped.
+            Quinton Byfield: Jenn G / <a href="https://commons.wikimedia.org/wiki/File:Quinton_Byfield_12_16-2023.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped.
+            Jonathan Toews: Lisa Gansky / <a href="https://commons.wikimedia.org/wiki/File:Jonathan_Toews_IMG_7545_(15993404091).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped.
+            Player and team cards: HockeyStats.com. Mock draft: Tankathon.
+        </p>
 
         {% if related %}
         <section class="hk-related" aria-labelledby="relTitle">
