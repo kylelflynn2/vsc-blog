@@ -1,6 +1,6 @@
 {
   "name": "Kyle Flynn",
   "subtitle": "Sports Portfolio",
-  "bio": "This is my sports portfolio. I build professional hockey and baseball projects, breaking down player analysis, roster construction, salary caps and decision-making, using Python, SQL and AI tools. Every project is written so it reads just as clearly to someone who works with the data every day as to someone who has never seen it before.",
+  "bio": "I am a financial analyst and a former four-year college baseball player and team leader. This blog breaks down professional baseball and hockey from a front office perspective, covering player development, roster construction, contracts and salary cap strategy. I build each project using Python, SQL, Excel and AI tools, turning data into clear findings and recommendations. Every project is meant to be communicated to both experienced analysts and someone new to the data, so the insights are useful no matter the audience.",
   "photo": "/static/img/home/kyle_headshot.jpg"
 }
