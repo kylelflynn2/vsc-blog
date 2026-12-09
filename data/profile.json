@@ -1,6 +1,6 @@
 {
   "name": "Kyle Flynn",
   "subtitle": "Sports Portfolio",
-  "bio": "This is my sports portfolio. I build professional hockey and baseball projects, breaking down player analysis, roster construction, salary caps and decision-making, using Python, SQL and AI tools. Every project is written so it reads just as clearly to someone who works with the data every day as to someone who has never seen it before.",
+  "bio": "This is my sports portfolio. I build professional hockey and baseball projects, breaking down player analysis, roster construction, salary caps and decision-making, using SQL and Python with AI tools in Visual Studio Code. Every project is written so it reads just as clearly to someone who works with the data every day as to someone who has never seen it before.",
   "photo": "/static/img/home/kyle_headshot.jpg"
 }
