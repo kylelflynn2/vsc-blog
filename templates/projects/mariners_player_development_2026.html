@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+{% block title %}2026 Seattle Mariners Player Development Report · Kyle Flynn{% endblock %}
+
+{% block extra_styles %}
+<style>
+    :root {
+        --sm-navy: #0C2C56;
+        --sm-navy-2: #081F3D;
+        --sm-teal: #005C5C;
+        --sm-teal-lt: #5FBFB4;
+        --sm-silver: #C4CED4;
+        --sm-paper: #F5F7F8;
+        --sm-line: #DFE4E8;
+        --sm-text: #253041;
+        --sm-muted: #66727F;
+        --sm-head: 'Montserrat', 'Arial Black', Arial, sans-serif;
+        --sm-sans: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    body { background: var(--sm-paper); }
+
+    /* ── MASTHEAD ── */
+    .sm-mast { background: var(--sm-navy); color: #fff; position: relative; overflow: hidden; }
+    .sm-mast::before {
+        content: ''; position: absolute; inset: 0; pointer-events: none;
+        background:
+            linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 100% 48px,
+            linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 48px 100%;
+    }
+    .sm-mast-inner {
+        position: relative; max-width: 1180px; margin: 0 auto; padding: 4rem 2rem 3.5rem;
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center;
+    }
+    .sm-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; }
+    .sm-chip {
+        font-family: var(--sm-sans); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+        padding: 0.38rem 0.65rem; border-radius: 2px; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.88);
+    }
+    .sm-chip.teal { background: var(--sm-teal); border-color: var(--sm-teal-lt); color: #fff; }
+    .sm-mast h1 {
+        font-family: var(--sm-head); font-weight: 900; text-transform: uppercase;
+        font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 1.4rem;
+    }
+    .sm-mast h1 span { color: var(--sm-teal-lt); }
+    .sm-byline { font-family: var(--sm-sans); font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+    .sm-byline strong { color: #fff; }
+    .sm-mast-img { margin: 0; border-radius: 4px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.12); }
+    .sm-mast-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+    /* ── KPI STRIP ── */
+    .sm-kpis { background: var(--sm-navy-2); color: #fff; border-top: 1px solid rgba(255,255,255,0.08); }
+    .sm-kpis-inner { max-width: 1180px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .sm-kpi { padding: 1.5rem 1.5rem 1.6rem; border-left: 1px solid rgba(255,255,255,0.1); }
+    .sm-kpi:first-child { border-left: none; padding-left: 0; }
+    .sm-kpi-v { font-family: var(--sm-head); font-weight: 900; font-size: 2rem; line-height: 1; color: var(--sm-teal-lt); font-variant-numeric: tabular-nums; }
+    .sm-kpi-l { font-family: var(--sm-sans); font-size: 0.78rem; line-height: 1.45; color: rgba(255,255,255,0.68); margin-top: 0.45rem; }
+
+    /* ── TABS ── */
+    .sm-tabs { background: #fff; border-bottom: 1px solid var(--sm-line); }
+    .sm-tabs-inner { max-width: 1180px; margin: 0 auto; padding: 0 2rem; display: flex; gap: 0.25rem; overflow-x: auto; }
+    .sm-tab {
+        display: inline-block; padding: 1.1rem 1.1rem 1rem; text-decoration: none; white-space: nowrap;
+        font-family: var(--sm-sans); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--sm-muted); border-bottom: 3px solid transparent; transition: color .2s, border-color .2s;
+    }
+    .sm-tab:hover { color: var(--sm-navy); }
+    .sm-tab[aria-selected="true"] { color: var(--sm-navy); border-bottom-color: var(--sm-teal); }
+    .sm-panel[hidden] { display: none !important; }
+
+    /* ── BODY ── */
+    .sm-body { max-width: 880px; margin: 0 auto; padding: 3.5rem 2rem 2rem; }
+    .sm-body p, .sm-body li { font-family: var(--sm-sans); font-size: 1.02rem; line-height: 1.78; color: var(--sm-text); }
+    .sm-body p { margin-bottom: 1.25rem; }
+    .sm-body strong { color: var(--sm-navy); }
+
+    .sm-sec { margin-top: 3.75rem; scroll-margin-top: 84px; }
+    .sm-sec-head { border-top: 3px solid var(--sm-navy); padding-top: 1rem; margin-bottom: 1.4rem; display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap; }
+    .sm-q { font-family: var(--sm-sans); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; background: var(--sm-teal); padding: 0.25rem 0.5rem; border-radius: 2px; }
+    .sm-sec h2 { font-family: var(--sm-head); font-weight: 900; text-transform: uppercase; font-size: clamp(1.45rem, 3vw, 1.95rem); line-height: 1.1; color: var(--sm-navy); letter-spacing: -0.01em; }
+
+    .sm-sources { margin-top: 1rem; padding: 0; list-style: none; }
+    .sm-sources li { font-size: 0.86rem !important; line-height: 1.55 !important; color: var(--sm-muted) !important; padding: 0.45rem 0; border-bottom: 1px solid #E8ECEF; }
+
+    /* ── ANALYTICS ── */
+    .sm-an { max-width: 1040px; margin: 0 auto; padding: 3.25rem 2rem 4rem; font-family: var(--sm-sans); color: var(--sm-text); }
+    .sm-an-head { border-top: 3px solid var(--sm-navy); padding-top: 1rem; margin-bottom: 1.75rem; }
+    .sm-an-kicker { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sm-teal); }
+    .sm-an-head h2 { font-family: var(--sm-head); font-weight: 900; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--sm-navy); margin: 0.4rem 0 0.8rem; }
+    .sm-an-head p, .sm-an-sec > p { font-size: 0.98rem; line-height: 1.72; max-width: 78ch; }
+    .sm-an-sec { margin-top: 3.25rem; padding-top: 1.5rem; border-top: 1px solid var(--sm-line); scroll-margin-top: 84px; }
+    .sm-an-num { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; background: var(--sm-teal); display: inline-block; padding: 0.25rem 0.5rem; border-radius: 2px; }
+    .sm-an-sec h3 { font-family: var(--sm-head); font-weight: 800; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.25; color: var(--sm-navy); margin: 0.7rem 0 0.9rem; }
+    .sm-an-fig { margin: 1.5rem 0; }
+    .sm-an-zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--sm-line); border-radius: 6px; background: #fff; cursor: zoom-in; overflow: hidden; box-shadow: 0 6px 18px rgba(12,44,86,0.07); }
+    .sm-an-zoom img { display: block; width: 100%; height: auto; }
+    .sm-an-zoom:hover { border-color: var(--sm-navy); }
+    .sm-an-fig figcaption { font-size: 0.78rem; color: var(--sm-muted); margin-top: 0.55rem; padding-left: 0.7rem; border-left: 2px solid var(--sm-teal); }
+    .sm-an-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .sm-an-grid .sm-an-fig { margin: 0.5rem 0; }
+    .sm-lightbox { border: 0; padding: 0; background: transparent; max-width: min(1400px, 96vw); }
+    .sm-lightbox::backdrop { background: rgba(8,31,61,0.88); }
+    .sm-lightbox img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+    .sm-lightbox-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,0.95); color: var(--sm-navy); font-size: 1.35rem; line-height: 1; }
+
+    @media (max-width: 900px) {
+        .sm-mast-inner { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.25rem 2.5rem; }
+        .sm-kpis-inner { grid-template-columns: repeat(2, 1fr); padding: 0 1.25rem; }
+        .sm-kpi { padding: 1.2rem 1rem; }
+        .sm-kpi:nth-child(3) { border-left: none; padding-left: 0; }
+        .sm-kpi:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.1); }
+        .sm-body { padding: 2.5rem 1.25rem 1rem; }
+        .sm-an { padding: 2.5rem 1.25rem 3rem; }
+        .sm-tabs-inner { padding: 0 1.25rem; }
+        .sm-an-grid { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- MASTHEAD -->
+<header class="sm-mast">
+    <div class="sm-mast-inner">
+        <div>
+            <div class="sm-chips">
+                <span class="sm-chip teal">Player Development</span>
+                <span class="sm-chip">Analytics</span>
+                <span class="sm-chip">MLB · Mariners</span>
+            </div>
+            <h1>2026 Seattle Mariners <span>Player Development Report</span></h1>
+            <div class="sm-byline">By <strong>Kyle Flynn</strong> &nbsp;·&nbsp; Dec. 9, 2026</div>
+        </div>
+        <figure class="sm-mast-img">
+            <img src="{{ url_for('static', filename='img/mariners/mariners_card.jpg') }}" alt="Seattle Mariners compass logo on a navy background">
+        </figure>
+    </div>
+</header>
+
+<!-- KPI STRIP -->
+<section class="sm-kpis" aria-label="Key figures">
+    <div class="sm-kpis-inner">
+        <div class="sm-kpi"><div class="sm-kpi-v">90 → 76</div><div class="sm-kpi-l">Wins, 2025 to 2026</div></div>
+        <div class="sm-kpi"><div class="sm-kpi-v">28th</div><div class="sm-kpi-l">Runs scored, out of 30 teams</div></div>
+        <div class="sm-kpi"><div class="sm-kpi-v">−58</div><div class="sm-kpi-l">Outs above average, worst defense in MLB</div></div>
+        <div class="sm-kpi"><div class="sm-kpi-v">3</div><div class="sm-kpi-l">Players, three questions, three answers</div></div>
+    </div>
+</section>
+
+<nav class="sm-tabs" aria-label="Report views">
+    <div class="sm-tabs-inner" role="tablist">
+        <a class="sm-tab" role="tab" href="#report" data-panel="panel-article" aria-controls="panel-article" aria-selected="true">Article</a>
+        <a class="sm-tab" role="tab" href="#analytics" data-panel="panel-analytics" aria-controls="panel-analytics" aria-selected="false">Analytics</a>
+    </div>
+</nav>
+
+<div class="sm-panel" id="panel-article" role="tabpanel">
+<article class="sm-body" id="report">
+
+    <p>The 2026 Mariners took a big step back. After winning 90 games and the AL West in 2025, they finished 76-86, ranked 28th out of 30 teams in runs scored, and had the worst defense in baseball with -58 outs above average. But a losing season can still show you which players are getting better. For this project, I picked Emerson Hancock, Dominic Canzone, and Cole Young, asked one question about each, used the data to answer it, and made a recommendation for 2027.</p>
+
+    <!-- Q1 -->
+    <section class="sm-sec" id="hancock">
+        <div class="sm-sec-head"><span class="sm-q">Question 1 · Emerson Hancock</span><h2>What made him so dominant in the first half?</h2></div>
+
+        <p>The first question was what made Emerson Hancock so dominant in the first half. His ERA dropped from 4.90 to 3.57, and his strikeout rate jumped from 16.6 to 22.3 percent. The biggest reason was a new pitch. He dropped his old slider for a slower sweeper that breaks more to his glove side. Hitters batted just .167 against it and missed on 37 percent of their swings. His arm angle also dropped from about 18 degrees to about 13, one of the lowest among starters. That combination made him one of the tougher pitchers to square up early in the year, with a 3.17 ERA before the All-Star break. The catch is that hitters started to catch up, as he posted a 4.58 ERA after the break before a groin strain ended his season in late August. My recommendation would be to cut his changeup almost completely, since hitters had a .438 wOBA against it, and lean on his cutter against left-handed hitters, which got swings and misses 34 percent of the time. I would also manage his innings carefully, since he faded in his heaviest workload in the majors.</p>
+    </section>
+
+    <!-- Q2 -->
+    <section class="sm-sec" id="canzone">
+        <div class="sm-sec-head"><span class="sm-q">Question 2 · Dominic Canzone</span><h2>Is he for real?</h2></div>
+
+        <p>The second question was whether Dominic Canzone is for real. In 2025 he hit .300 in part-time work, but a lot of that came from luck on balls in play, measured by a .354 BABIP that usually comes back down. In 2026 he doubled his playing time to 533 plate appearances, and that number did fall to .297. Even so, his wRC+, where 100 is league average, only dipped from 141 to 134, because his power went up. His isolated power rose from .181 to .220. He also hit fastballs harder: his wOBA, which works like on-base percentage but gives extra credit for extra-base hits, rose from .355 to .423 against four-seamers. His swing-and-miss rate on sliders fell from 44 percent to 36 percent. His one weakness is changeups, where he hit just .200. So the answer is yes, he is for real. My recommendation would be to play him every day against both righties and lefties, since he had a 147 wRC+ against lefties, and to make changeups the focus of his offseason work. He is also under team control through 2029, so Seattle gets this production at a low cost.</p>
+    </section>
+
+    <!-- Q3 -->
+    <section class="sm-sec" id="young">
+        <div class="sm-sec-head"><span class="sm-q">Question 3 · Cole Young</span><h2>Is he ready to be an everyday second baseman?</h2></div>
+
+        <p>The third question was whether Cole Young is ready to be an everyday second baseman at age 22. As a rookie in 2025 he hit .211 and lost his starting job in September. In 2026 he played 160 games and raised his wRC+ from 80 to 102. His wOBA against four-seam fastballs went from .255 to .315, and his hard-hit rate climbed from 31 to 37.5 percent. In the field, he won a Gold Glove and led all American League second basemen with 16 defensive runs saved, although FanGraphs rates his defense below average, so the defensive numbers do not fully agree. The answer is yes against right-handed pitching, but lefties are his next step, since he had a .596 OPS against them compared with .744 against righties. My recommendation would be to keep him in the lineup every day instead of platooning him, because at 22 he gets better by facing lefties, not by sitting against them. I would make his plate discipline against left-handed pitching his main focus, since his walk rate dropped from 10.9 to 6.9 percent.</p>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="sm-sec" id="conclusion">
+        <div class="sm-sec-head"><h2>Conclusion</h2></div>
+
+        <p>Each of these three players got better by building on something he already did well. If Seattle reworks Hancock's pitch mix, plays Canzone every day, and develops Young against lefties, these three can be a big part of a bounce-back in 2027.</p>
+    </section>
+
+    <!-- Sources -->
+    <section class="sm-sec" id="sources">
+        <div class="sm-sec-head"><h2>Sources</h2></div>
+        <ul class="sm-sources">
+            <li>Baseball Savant: pitch arsenals, pitch-type results, bat speed, xERA, platoon splits</li>
+            <li>FanGraphs: wRC+, splits, pitch-type splits, WAR</li>
+            <li>Baseball Reference: defensive runs saved, WAR</li>
+            <li>Athlon Sports: Hancock arm angle</li>
+            <li>CBS Sports: Hancock injury</li>
+            <li>MLB.com, Yardbarker 2026 season recap, Wikipedia</li>
+            <li>JHU News-Letter, citing Baseball Savant</li>
+        </ul>
+    </section>
+
+</article>
+</div>
+
+<!-- ANALYTICS -->
+<div class="sm-panel" id="panel-analytics" role="tabpanel" hidden>
+<section class="sm-an">
+
+    <header class="sm-an-head">
+        <div class="sm-an-kicker">Analytics · Supporting data</div>
+        <h2>The Data Behind the Report</h2>
+        <p>The numbers in the article come from an Excel workbook and a presentation built from Baseball Savant, FanGraphs and Baseball Reference. Click any exhibit to enlarge it.</p>
+    </header>
+
+    <!-- Presentation -->
+    <section class="sm-an-sec" id="an-slides">
+        <div class="sm-an-num">Part 1</div>
+        <h3>The Presentation</h3>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/slide_setup.png') }}" aria-label="Enlarge setup slide">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/slide_setup.png') }}" alt="Slide: From AL West Champs to 76 Wins, with wins, outs above average and runs scored" loading="lazy">
+            </button>
+            <figcaption>The setup: from AL West champs to 76 wins.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/slide_hancock.png') }}" aria-label="Enlarge Emerson Hancock slide">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/slide_hancock.png') }}" alt="Slide: Emerson Hancock, ERA, strikeout rate, arm angle and pitch usage from 2025 to 2026" loading="lazy">
+            </button>
+            <figcaption>Player 1: Emerson Hancock, starting pitcher.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/slide_canzone.png') }}" aria-label="Enlarge Dominic Canzone slide">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/slide_canzone.png') }}" alt="Slide: Dominic Canzone, plate appearances, wRC+, ISO, bat speed and results by pitch type" loading="lazy">
+            </button>
+            <figcaption>Player 2: Dominic Canzone, outfielder / DH.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/slide_young.png') }}" aria-label="Enlarge Cole Young slide">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/slide_young.png') }}" alt="Slide: Cole Young, wRC+, four-seam wOBA, hard-hit rate, defensive runs saved and platoon OPS" loading="lazy">
+            </button>
+            <figcaption>Player 3: Cole Young, second baseman.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/slide_conclusion.png') }}" aria-label="Enlarge conclusion slide">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/slide_conclusion.png') }}" alt="Slide: Conclusion, how Seattle created value in four steps" loading="lazy">
+            </button>
+            <figcaption>Conclusion: how Seattle created value.</figcaption>
+        </figure>
+    </section>
+
+    <!-- Workbook -->
+    <section class="sm-an-sec" id="an-workbook">
+        <div class="sm-an-num">Part 2</div>
+        <h3>The Excel Workbook</h3>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/excel_dev_report.png') }}" aria-label="Enlarge player development report sheet">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/excel_dev_report.png') }}" alt="Excel: Mariners 2026 Player Development Report with 2026 WAR, 2027 projected WAR and what changed for each player" loading="lazy">
+            </button>
+            <figcaption>Excel: 2026 player development report, with 2026 WAR, 2027 projected WAR and what changed.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/excel_stats.png') }}" aria-label="Enlarge season stats sheet">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/excel_stats.png') }}" alt="Excel: season stats for Canzone, Young, Garcia and Hancock, 2024 to 2026" loading="lazy">
+            </button>
+            <figcaption>Excel: season-by-season hitting and pitching stats.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/excel_hancock_arsenal.png') }}" aria-label="Enlarge Hancock pitch arsenal sheet">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/excel_hancock_arsenal.png') }}" alt="Excel: Emerson Hancock pitch usage, velocity, whiff rate, run value and wOBA against by pitch, plus 2026 splits" loading="lazy">
+            </button>
+            <figcaption>Excel: Hancock's pitch arsenal, 2025 vs. 2026, and his 2026 splits.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/excel_metrics.png') }}" aria-label="Enlarge metric changes sheet">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/excel_metrics.png') }}" alt="Excel: 2025 vs. 2026 metrics, change and 2027 projection with findings for Hancock, Canzone and Young" loading="lazy">
+            </button>
+            <figcaption>Excel: 2025 vs. 2026 changes and 2027 projections, with findings.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/excel_garcia_2027.png') }}" aria-label="Enlarge Garcia and 2027 questions sheet">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/excel_garcia_2027.png') }}" alt="Excel: Maikel Garcia metrics and the question to answer for each player in 2027" loading="lazy">
+            </button>
+            <figcaption>Excel: Maikel Garcia after the offseason trade, and the 2027 questions for each player.</figcaption>
+        </figure>
+
+        <figure class="sm-an-fig">
+            <button type="button" class="sm-an-zoom" data-full="{{ url_for('static', filename='img/mariners/analytics/excel_surplus.png') }}" aria-label="Enlarge surplus value sheet">
+                <img src="{{ url_for('static', filename='img/mariners/analytics/excel_surplus.png') }}" alt="Excel: team context, price of a win and 2026 surplus value for Hancock, Canzone and Young" loading="lazy">
+            </button>
+            <figcaption>Excel: 2026 surplus value, what each season was worth vs. what Seattle paid.</figcaption>
+        </figure>
+    </section>
+
+</section>
+</div>
+
+<dialog class="sm-lightbox" id="smLightbox" aria-label="Enlarged exhibit">
+    <button type="button" class="sm-lightbox-close" aria-label="Close">×</button>
+    <img src="" alt="">
+</dialog>
+
+<script>
+(function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.sm-tab'));
+    var bar = document.querySelector('.sm-tabs');
+    function show(id, scroll) {
+        ['panel-article', 'panel-analytics'].forEach(function (p) { var el = document.getElementById(p); if (el) el.hidden = (p !== id); });
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.panel === id ? 'true' : 'false'); });
+        if (scroll && bar) window.scrollTo(0, Math.max(bar.getBoundingClientRect().top + window.pageYOffset - 70, 0));
+    }
+    function route(scroll) {
+        var h = window.location.hash;
+        if (h === '#analytics' || (h && h.indexOf('#an-') === 0)) { show('panel-analytics', scroll); return; }
+        show('panel-article', false);
+        if (h && h !== '#report') { var t = document.getElementById(h.slice(1)); if (t) t.scrollIntoView(); }
+        else if (h === '#report' && scroll) show('panel-article', true);
+    }
+    window.addEventListener('hashchange', function () { route(true); });
+    route(false);
+
+    var box = document.getElementById('smLightbox');
+    if (box && typeof box.showModal === 'function') {
+        var img = box.querySelector('img');
+        document.querySelectorAll('.sm-an-zoom').forEach(function (b) {
+            b.addEventListener('click', function () { img.src = b.dataset.full; img.alt = b.querySelector('img').alt; box.showModal(); });
+        });
+        box.querySelector('.sm-lightbox-close').addEventListener('click', function () { box.close(); });
+        box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    }
+}());
+</script>
+{% endblock %}

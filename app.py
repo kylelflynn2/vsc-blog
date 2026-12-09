@@ -280,6 +280,12 @@ def jordan_walker_2026():
     return render_template('projects/jordan_walker_2026.html')
 
 
+@app.route('/projects/mariners-player-development-2026')
+def mariners_player_development_2026():
+    """2026 Seattle Mariners Player Development Report."""
+    return render_template('projects/mariners_player_development_2026.html')
+
+
 @app.route('/projects/brewers-offseason-2027')
 def brewers_offseason_2027():
     """2027 Milwaukee Brewers Offseason Report."""

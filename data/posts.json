@@ -1,5 +1,24 @@
 [
   {
+    "id": "8",
+    "title": "2026 Seattle Mariners Player Development Report",
+    "description": "The Mariners fell from 90 wins to 76, but a losing season can still show which players are getting better. One question each for Emerson Hancock, Dominic Canzone and Cole Young, the data to answer it, and a recommendation for 2027.",
+    "date": "December 9, 2026",
+    "project_url": "/projects/mariners-player-development-2026",
+    "github_url": null,
+    "tags": [
+      "Mariners",
+      "Player Development",
+      "Pitch Design",
+      "Statcast",
+      "Excel"
+    ],
+    "category": "baseball",
+    "image": "/static/img/mariners/mariners_card.jpg",
+    "league": "MLB",
+    "team": "Mariners"
+  },
+  {
     "id": "7",
     "title": "2027 Milwaukee Brewers Offseason Report",
     "description": "The CBA expires Dec. 1 and a lockout is expected. How the World Series champions replace 7.8 projected wins with $22.6 million to spend, built in Excel and SQL.",
