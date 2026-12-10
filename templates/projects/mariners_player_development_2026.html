@@ -81,11 +81,12 @@
     .sm-sources li { font-size: 0.86rem !important; line-height: 1.55 !important; color: var(--sm-muted) !important; padding: 0.45rem 0; border-bottom: 1px solid #E8ECEF; }
     .sm-title { font-family: var(--sm-head); font-weight: 900; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.1; color: var(--sm-navy); letter-spacing: -0.01em; margin-bottom: 1.5rem; }
     .sm-body h3 { font-family: var(--sm-head); font-weight: 800; text-transform: uppercase; font-size: 1.02rem; letter-spacing: 0.02em; color: var(--sm-navy); margin: 1.75rem 0 0.8rem; }
-    .sm-stats { list-style: none; margin: 0 0 1.75rem; padding: 0; background: #fff; border: 1px solid var(--sm-line); border-radius: 4px; }
-    .sm-stats > li { padding: 0.75rem 1.1rem; border-bottom: 1px solid #E8ECEF; font-size: 0.96rem !important; line-height: 1.6 !important; }
-    .sm-stats > li:last-child { border-bottom: none; }
-    .sm-stats ul { margin: 0.4rem 0 0 1.2rem; padding: 0; }
-    .sm-stats ul li { font-size: 0.94rem !important; line-height: 1.6 !important; }
+    .sm-stats { list-style: none; margin: 0 0 1.75rem; padding: 0 0 0 1.25rem; border-left: 3px solid var(--sm-teal-lt); }
+    .sm-stats > li { position: relative; padding: 0.35rem 0; font-size: 1rem !important; line-height: 1.7 !important; }
+    .sm-stats > li::before { content: ''; position: absolute; left: -1.6rem; top: 1.05rem; width: 7px; height: 7px; border-radius: 50%; background: var(--sm-teal); box-shadow: 0 0 0 3px var(--sm-paper); }
+    .sm-stats ul { margin: 0.3rem 0 0.2rem 1.1rem; padding: 0; list-style: disc; }
+    .sm-stats ul li { font-size: 0.98rem !important; line-height: 1.7 !important; color: var(--sm-text); }
+    .sm-stats ul li::marker { color: var(--sm-teal); }
 
     /* ── ANALYTICS ── */
     .sm-an { max-width: 1040px; margin: 0 auto; padding: 3.25rem 2rem 4rem; font-family: var(--sm-sans); color: var(--sm-text); }
