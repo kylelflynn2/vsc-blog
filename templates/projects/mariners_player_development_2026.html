@@ -79,6 +79,13 @@
 
     .sm-sources { margin-top: 1rem; padding: 0; list-style: none; }
     .sm-sources li { font-size: 0.86rem !important; line-height: 1.55 !important; color: var(--sm-muted) !important; padding: 0.45rem 0; border-bottom: 1px solid #E8ECEF; }
+    .sm-title { font-family: var(--sm-head); font-weight: 900; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.1; color: var(--sm-navy); letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+    .sm-body h3 { font-family: var(--sm-head); font-weight: 800; text-transform: uppercase; font-size: 1.02rem; letter-spacing: 0.02em; color: var(--sm-navy); margin: 1.75rem 0 0.8rem; }
+    .sm-stats { list-style: none; margin: 0 0 1.75rem; padding: 0; background: #fff; border: 1px solid var(--sm-line); border-radius: 4px; }
+    .sm-stats > li { padding: 0.75rem 1.1rem; border-bottom: 1px solid #E8ECEF; font-size: 0.96rem !important; line-height: 1.6 !important; }
+    .sm-stats > li:last-child { border-bottom: none; }
+    .sm-stats ul { margin: 0.4rem 0 0 1.2rem; padding: 0; }
+    .sm-stats ul li { font-size: 0.94rem !important; line-height: 1.6 !important; }
 
     /* ── ANALYTICS ── */
     .sm-an { max-width: 1040px; margin: 0 auto; padding: 3.25rem 2rem 4rem; font-family: var(--sm-sans); color: var(--sm-text); }
@@ -155,53 +162,112 @@
 <div class="sm-panel" id="panel-article" role="tabpanel">
 <article class="sm-body" id="report">
 
-    <p>The 2026 Mariners took a big step back. After winning 90 games and the AL West in 2025, they finished 76-86, ranked 28th out of 30 teams in runs scored, and had the worst defense in baseball with -58 outs above average. But a losing season can still show you which players are getting better. For this project, I picked Emerson Hancock, Dominic Canzone and Cole Young, asked one question about each, used the data to answer it, and made a recommendation for 2027.</p>
+    <h2 class="sm-title">The 2026 Mariners: What Went Right in a Losing Season</h2>
 
-    <!-- Q1 -->
+    <p>The 2026 Mariners took a big step back. After winning 90 games and the AL West in 2025, they finished 76-86 and ranked 28th out of 30 teams in runs scored. They also had the worst defense in baseball, at -58 outs above average. But a losing season can still show which players are getting better. I picked Emerson Hancock, Dominic Canzone and Cole Young to determine what drove each player's improvement, whether it is sustainable, and what Seattle should do with them going into 2027. I analyzed their stats and made a recommendation for each player moving forward. Below is a full analysis of all three players.</p>
+
+    <!-- Player 1 -->
     <section class="sm-sec" id="hancock">
-        <div class="sm-sec-head"><span class="sm-q">Question 1 · Emerson Hancock</span><h2>What changed in his pitch mix, and did it hold up all season?</h2></div>
+        <div class="sm-sec-head"><span class="sm-q">Player 1</span><h2>Emerson Hancock, Starting Pitcher</h2></div>
 
-        <p>Emerson Hancock's ERA dropped from 4.90 to 3.57, and his strikeout rate jumped from 16.6 to 22.3 percent. The biggest change was a new pitch. He dropped his old slider for a slower sweeper that breaks more to his glove side. Hitters batted just .167 against it and missed on 37 percent of their swings. He also threw his four-seam fastball more, from 26.8 to 39.5 percent of his pitches. He cut his changeup from 20.4 to 5.0 percent and added a cutter. His arm angle dropped from about 18 degrees to about 13, one of the lowest among starters. The new mix worked in the first half, when he had a 3.17 ERA before the All-Star break. It did not fully hold up after the break, when his ERA rose to 4.58, and a groin strain sidelined him after his last start on August 28. His xERA, which estimates ERA based on how hard he was hit, was 4.01, so some of his results were better than his contact allowed. My recommendation would be to cut his changeup almost completely, since hitters had a .438 wOBA against it, and lean more on his cutter against left-handed hitters, since it got swings and misses 34 percent of the time. I would also manage his innings carefully, since he faded in his heaviest workload in the majors.</p>
+        <p><strong>The question:</strong> What changed in his pitch mix, and did it hold up all season?</p>
+
+        <h3>The stats</h3>
+        <ul class="sm-stats">
+            <li><strong>ERA, 2025 vs. 2026:</strong> 4.90 to 3.57, over 25 starts and 138 and two-thirds innings</li>
+            <li><strong>FIP, 2025 vs. 2026:</strong> 5.08 to 4.00. FIP estimates ERA using only what a pitcher controls: strikeouts, walks and home runs.</li>
+            <li><strong>ERA before vs. after the All-Star break:</strong> 3.17 before, 4.58 after</li>
+            <li><strong>FIP before vs. after the All-Star break:</strong> about 3.65 before, about 4.88 after, calculated from his FanGraphs splits</li>
+            <li><strong>Strikeout rate, 2025 vs. 2026:</strong> 16.6% to 22.3% for the full season</li>
+            <li><strong>Strikeout rate before vs. after the All-Star break:</strong> 24.1% before, 18.2% after</li>
+            <li><strong>Walk rate, 2025 vs. 2026:</strong> 8.1% to 5.7%</li>
+            <li><strong>Strand rate (baserunners left on base), 2025 vs. 2026:</strong> 72.2% to 79.6%</li>
+            <li><strong>The new sweeper:</strong> On Baseball Savant, I noticed he swapped his slider for a sweeper. His slider went from 11.4% of his pitches in 2025 to 0% in 2026, while his sweeper jumped from 3.2% to 16.1%. The sweeper is a different pitch, at 77.2 mph compared with 81.8 for the old slider, with much more break toward his glove side. Hitters batted just .167 against it and missed on 37% of their swings. FanGraphs' Stuff+ model, where 100 is average, rated it a 125.</li>
+            <li><strong>Rest of his pitch mix, 2025 vs. 2026:</strong>
+                <ul>
+                    <li>Four-seam fastball: 26.8% to 39.5%</li>
+                    <li>Changeup: 20.4% to 5.0%</li>
+                    <li>Cutter: new, at 11.6%</li>
+                </ul>
+            </li>
+            <li><strong>Arm angle, 2025 vs. 2026:</strong> 22 to 10 degrees on his four-seamer, and 15 to 7 on his sinker</li>
+            <li><strong>xERA, 2026:</strong> 4.01. This estimates his ERA based on how hard hitters made contact.</li>
+            <li><strong>Injury:</strong> a groin strain sidelined him after his last start on August 28</li>
+        </ul>
+
+        <p><strong>The answer:</strong> His improvement was mostly real. His FIP dropped by more than a run, from 5.08 to 4.00, and his 4.01 xERA backs that up. But his first half was not as dominant as it looked. His 3.17 ERA was about half a run better than his 3.65 FIP, mostly because he stranded so many baserunners. After the break, hitters caught up to him. His FIP rose to 4.88, his strikeout rate dropped from 24% to 18%, and he gave up almost twice as many home runs.</p>
+
+        <p><strong>The recommendation:</strong> With his changeup getting hit this hard, it cannot stay in his arsenal the way it is, so this needs to be the first thing Seattle changes. Hitters had a .438 wOBA against it, and Stuff+ rated it an 82, his worst pitch. His curveball is the opposite. It rated a 133, his best pitch, with a 39% whiff rate, and he only threw it 4.5% of the time. Those changeups should go to his curveball and cutter. Seattle also needs to manage his innings, since he faded in the second half of his heaviest workload in the majors.</p>
     </section>
 
-    <!-- Q2 -->
+    <!-- Player 2 -->
     <section class="sm-sec" id="canzone">
-        <div class="sm-sec-head"><span class="sm-q">Question 2 · Dominic Canzone</span><h2>What drove his production over a full season, and is it sustainable?</h2></div>
+        <div class="sm-sec-head"><span class="sm-q">Player 2</span><h2>Dominic Canzone, Outfielder / DH</h2></div>
 
-        <p>In 2025, Dominic Canzone hit .300 in part-time work, but a lot of that came from luck on balls in play, measured by a .354 BABIP that usually comes back down. In 2026 he doubled his playing time to 533 plate appearances over 146 games, and his BABIP did fall to .297. Even so, his wRC+, where 100 is league average, only dipped from 141 to 134, because his power went up. His isolated power rose from .181 to .220, and his bat speed went from 73.1 to 74.3 miles per hour. He also hit fastballs harder. His wOBA, which works like on-base percentage but gives extra credit for extra-base hits, rose from .355 to .423 against four-seamers. His swing-and-miss rate on sliders fell from 44.3 to 36.5 percent. The production also looks sustainable. His expected wOBA, based on how hard and at what angle he hit the ball, was .359, right in line with his actual .354. His one weakness is changeups, where he hit just .200. My recommendation would be to play him every day against both righties and lefties, since his wRC+ against lefties rose from 113 to 147, and to make changeups the focus of his offseason work. He is also under team control through 2029, so Seattle keeps this production at a reasonable cost.</p>
+        <p><strong>The question:</strong> What drove his production over a full season, and is it sustainable?</p>
+
+        <h3>The stats</h3>
+        <ul class="sm-stats">
+            <li><strong>Playing time, 2025 vs. 2026:</strong> 82 games and 268 plate appearances, then 146 games and 533 plate appearances</li>
+            <li><strong>wRC+, 2025 vs. 2026:</strong> 141 to 134. This measures overall hitting, with 100 as league average.</li>
+            <li><strong>BABIP, 2025 vs. 2026:</strong> .354 to .297. This is batting average on balls in play, and a high number often means some luck.</li>
+            <li><strong>Isolated power (ISO), 2025 vs. 2026:</strong> .181 to .220</li>
+            <li><strong>Bat speed, 2025 vs. 2026:</strong> 73.1 to 74.3 mph</li>
+            <li><strong>wOBA against four-seam fastballs, 2025 vs. 2026:</strong> .355 to .423. wOBA works like on-base percentage but gives extra credit for extra-base hits.</li>
+            <li><strong>Whiff rate on sliders, 2025 vs. 2026:</strong> 44.3% to 36.5%</li>
+            <li><strong>wRC+ against left-handed pitching, 2025 vs. 2026:</strong> 113 to 147</li>
+            <li><strong>Batting average against changeups, 2026:</strong> .200</li>
+            <li><strong>Share of offspeed pitches thrown to him, 2025 vs. 2026:</strong> 18.6% to 20.3%</li>
+            <li><strong>Expected wOBA vs. actual wOBA, 2026:</strong> .359 expected, .354 actual</li>
+        </ul>
+
+        <p><strong>The answer:</strong> His production was real. His luck on balls in play came back down, but his power went up and he did more damage against fastballs, which kept his wRC+ almost the same. His expected wOBA of .359 was right in line with his actual .354, so this was not a fluke.</p>
+
+        <p><strong>The recommendation:</strong> With how hard he hit fastballs, pitchers are going to keep throwing him more offspeed pitches, so this needs to be his key offseason focus. He hit just .200 against changeups, and his share of offspeed pitches already went up from 18.6% to 20.3%. With team control through 2029, Seattle has a productive bat at a reasonable cost, as long as he can handle the offspeed stuff.</p>
     </section>
 
-    <!-- Q3 -->
+    <!-- Player 3 -->
     <section class="sm-sec" id="young">
-        <div class="sm-sec-head"><span class="sm-q">Question 3 · Cole Young</span><h2>What drove his improvement at the plate, and where is he still struggling?</h2></div>
+        <div class="sm-sec-head"><span class="sm-q">Player 3</span><h2>Cole Young, Second Baseman</h2></div>
 
-        <p>Cole Young already played 160 games and won a Gold Glove at 22, so the question is about his bat. As a rookie in 2025, he hit .211 and lost his starting job in September. In 2026 he raised his wRC+ from 80 to 102, going from below average at the plate to slightly above average. The biggest change was against fastballs. His wOBA against four-seamers went from .255 to .315, and his hard-hit rate climbed from 31.1 to 37.5 percent. In the field, he led all American League second basemen with 16 defensive runs saved. However, FanGraphs rates his defense below average, so the defensive numbers do not fully agree. Where he still struggles is left-handed pitching. He had a .596 OPS against lefties compared with .744 against righties, even though in 2025 his batting average was about the same against both. His walk rate also dropped from 10.9 to 6.9 percent. My recommendation would be to keep him in the lineup every day instead of platooning him, because at 22 he gets better by facing lefties, not by sitting against them. I would make his plate discipline against left-handed pitching his main focus.</p>
+        <p><strong>The question:</strong> What drove his improvement at the plate, and where is he still struggling?</p>
+
+        <h3>The stats</h3>
+        <ul class="sm-stats">
+            <li><strong>Playing time, 2025 vs. 2026:</strong> 77 games with a .211 average, then 160 games</li>
+            <li><strong>wRC+, 2025 vs. 2026:</strong> 80 to 102, from below average to slightly above average</li>
+            <li><strong>wOBA against four-seam fastballs, 2025 vs. 2026:</strong> .255 to .315</li>
+            <li><strong>Hard-hit rate, 2025 vs. 2026:</strong> 31.1% to 37.5%</li>
+            <li><strong>Share of four-seam fastballs thrown to him, 2025 vs. 2026:</strong> 42.0% to 33.2%, as pitchers adjusted</li>
+            <li><strong>OPS against lefties vs. righties, 2026:</strong> .596 vs. .744. In 2025 he hit about the same against both.</li>
+            <li><strong>Chase rate, 2025 vs. 2026:</strong> 23.3% to 30.4%. This is how often he swings at pitches outside the strike zone.</li>
+            <li><strong>Walk rate, 2025 vs. 2026:</strong> 10.9% to 6.9%</li>
+            <li><strong>Defense, 2026:</strong> won a Gold Glove with 16 defensive runs saved, but Statcast's Outs Above Average had him at -5, so the two metrics don't agree</li>
+        </ul>
+
+        <p><strong>The answer:</strong> His improvement came from hitting fastballs better and making harder contact. Where he still struggles is against left-handed pitching, and his plate discipline slipped.</p>
+
+        <p><strong>The recommendation:</strong> With his age, his room for growth and already being a Gold Glove winner, you cannot make him a platoon player, so this needs to be a key offseason focus. He had a .596 OPS against lefties compared with .744 against righties. Now, with more time available to him and the rest of the league because of the MLB lockout, he can hone in on his struggles against lefties.</p>
     </section>
 
     <!-- Conclusion -->
     <section class="sm-sec" id="conclusion">
         <div class="sm-sec-head"><h2>Conclusion</h2></div>
 
-        <p>Each of these three players got better by building on something he already did well, not by being completely rebuilt. If Seattle reworks Hancock's pitch mix, plays Canzone every day and develops Young against lefties, these three can be a big part of a bounce-back in 2027.</p>
+        <p>All three of these players got better by building on something they already did well, not by being completely rebuilt. Hancock needs to fix his pitch mix, Canzone needs to handle more offspeed pitches, and Young needs to get better against lefties. If Seattle gets that done this offseason, these three can be a big part of a bounce-back in 2027.</p>
     </section>
 
     <!-- Sources -->
     <section class="sm-sec" id="sources">
         <div class="sm-sec-head"><h2>Sources</h2></div>
         <ul class="sm-sources">
+            <li>FanGraphs: Emerson Hancock</li>
+            <li>FanGraphs: Dominic Canzone</li>
+            <li>FanGraphs: Cole Young</li>
             <li>Baseball Savant: Emerson Hancock</li>
             <li>Baseball Savant: Dominic Canzone</li>
             <li>Baseball Savant: Cole Young</li>
-            <li>Baseball Reference: Emerson Hancock</li>
-            <li>Baseball Reference: Dominic Canzone</li>
-            <li>Baseball Reference: Cole Young</li>
-            <li>FanGraphs: Cole Young pitch-type splits</li>
-            <li>FanGraphs: The 2026 Underappreciated All-Stars</li>
-            <li>ESPN: Emerson Hancock game log</li>
-            <li>Athlon Sports: arm angle changes</li>
-            <li>Spokesman-Review: Cole Young wins Gold Glove</li>
-            <li>MLB.com: Mariners 2026-27 offseason</li>
-            <li>Yardbarker: 2026 Mariners season recap</li>
+            <li>Team numbers (record, runs, defense): MLB.com and Yardbarker</li>
         </ul>
     </section>
 
