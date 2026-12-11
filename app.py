@@ -300,10 +300,13 @@ def blackhawks_fix_2026():
     return render_template('projects/blackhawks_fix_2026.html', related=related, mock=mock)
 
 
-@app.route('/projects/yankees-baseball-operations')
-def yankees_baseball_operations():
-    """Yankees Baseball Operations Portfolio — 2026-27 analysis."""
-    return render_template('projects/yankees_baseball_ops.html')
+# HIDDEN: Yankees project is off the site. Its blog entry is saved in
+# data/hidden_posts.json and the page is still in templates/projects/.
+# To bring it back, uncomment this route and move the entry into posts.json.
+# @app.route('/projects/yankees-baseball-operations')
+# def yankees_baseball_operations():
+#     """Yankees Baseball Operations Portfolio — 2026-27 analysis."""
+#     return render_template('projects/yankees_baseball_ops.html')
 
 
 @app.route('/resume')
