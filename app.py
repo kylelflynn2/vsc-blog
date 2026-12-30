@@ -274,10 +274,13 @@ def admin_setup():
     return render_template('admin_setup.html')
 
 
-@app.route('/projects/jordan-walker-2026')
-def jordan_walker_2026():
-    """Jordan Walker 2026 breakout analysis."""
-    return render_template('projects/jordan_walker_2026.html')
+# HIDDEN: Jordan Walker project is off the site. Its blog entry is saved in
+# data/hidden_posts.json and the page is still in templates/projects/.
+# To bring it back, uncomment this route and move the entry into posts.json.
+# @app.route('/projects/jordan-walker-2026')
+# def jordan_walker_2026():
+#     """Jordan Walker 2026 breakout analysis."""
+#     return render_template('projects/jordan_walker_2026.html')
 
 
 @app.route('/projects/mariners-player-development-2026')

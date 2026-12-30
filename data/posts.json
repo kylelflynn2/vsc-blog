@@ -36,23 +36,5 @@
     "image": "/static/img/brewers/american_family_field.jpg",
     "league": "MLB",
     "team": "Brewers"
-  },
-  {
-    "id": "5",
-    "title": "From \"Bust\" to MLB Superstar: Jordan Walker Is Finally the Player We All Hoped For",
-    "description": "The Cardinals' 24-year-old is putting up All-Star numbers in 2026 — a .292/.346/.545 slash line and a 3.4 WAR in just 71 games. What changed this offseason that turned a labeled bust into St. Louis's offensive catalyst?",
-    "date": "June 18, 2026",
-    "project_url": "/projects/jordan-walker-2026",
-    "github_url": null,
-    "tags": [
-      "Cardinals",
-      "Player Analysis",
-      "Hitting Mechanics",
-      "Pitch Discipline"
-    ],
-    "category": "baseball",
-    "image": "/static/img/cardinals_stl.jpg",
-    "league": "MLB",
-    "team": "Cardinals"
   }
 ]
