@@ -13,7 +13,7 @@
       "Statcast"
     ],
     "category": "baseball",
-    "image": "/static/img/mariners/mariners_card.jpg",
+    "image": "/static/img/mariners/mariners_card_white.png",
     "league": "MLB",
     "team": "Mariners"
   },
@@ -32,7 +32,7 @@
       "Excel"
     ],
     "category": "baseball",
-    "image": "/static/img/mariners/mariners_card.jpg",
+    "image": "/static/img/mariners/mariners_card_white.png",
     "league": "MLB",
     "team": "Mariners"
   },
@@ -51,7 +51,7 @@
       "Free Agency"
     ],
     "category": "baseball",
-    "image": "/static/img/brewers/brewers_card.png",
+    "image": "/static/img/brewers/brewers_card_white.png",
     "league": "MLB",
     "team": "Brewers"
   },
@@ -70,7 +70,7 @@
       "2027 Offseason"
     ],
     "category": "hockey",
-    "image": "/static/img/blackhawks/blackhawks_card.png",
+    "image": "/static/img/blackhawks/blackhawks_card_white.png",
     "league": "NHL",
     "team": "Blackhawks"
   }
