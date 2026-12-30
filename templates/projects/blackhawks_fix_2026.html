@@ -2,542 +2,238 @@
 {% block title %}Chicago Blackhawks 2026-2027 Roster Reconstruction · Kyle Flynn{% endblock %}
 
 {% block extra_styles %}
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
+    /* Notebook / Google Docs-style analyst report (matches the baseball reports) */
     :root {
-        --hk-red: #CF0A2C;
-        --hk-red-deep: #A00822;
-        --hk-ink: #0B0B0C;
-        --hk-ink-2: #17171A;
-        --hk-paper: #FAFAF8;
-        --hk-line: #E4E2DD;
-        --hk-muted: #6B6B70;
-        --hk-text: #1D1D20;
-        --hk-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
-        --hk-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-        --hk-sans: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
+        --doc-bg: #F1F3F4;
+        --doc-ink: #202124;
+        --doc-gray: #5F6368;
+        --doc-h3: #434343;
+        --doc-rule: #BDBDBD;
+        --doc-cell: #F3F3F3;
+        --doc-link: #1155CC;
+        --doc-font: Arial, 'Helvetica Neue', Helvetica, sans-serif;
     }
+    body { background: var(--doc-bg); }
 
-    body { background: var(--hk-paper); }
+    .doc-wrap { padding: 2rem 1rem 3rem; }
+    .doc-page {
+        max-width: 816px; margin: 0 auto; background: #fff; color: var(--doc-ink);
+        padding: 72px 80px 80px; font-family: var(--doc-font);
+        box-shadow: 0 1px 3px rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+    }
+    .hk-progress, .hk-avatar { display: none !important; }
 
-    /* Reading progress */
-    .hk-progress {
-        position: fixed; top: 0; left: 0; height: 4px; width: 100%;
-        background: var(--hk-red); transform-origin: 0 50%; transform: scaleX(0);
-        z-index: 2000;
-    }
+    /* ── HEADER BLOCK ── */
+    .hk-kicker { font-size: 0.78rem; color: var(--doc-gray); margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--doc-rule); }
+    .hk-chip + .hk-chip::before { content: ' · '; }
+    .hk-hero h1 { font-family: var(--doc-font); font-weight: 400; font-size: 2rem; line-height: 1.2; color: #000; margin: 0 0 0.35rem; }
+    .hk-hero h1 em { font-style: normal; }
+    .hk-dek { font-size: 1.15rem; color: var(--doc-gray); margin: 0.3rem 0 0.35rem; }
+    .hk-asof { font-size: 0.9rem; color: var(--doc-gray); margin: 0 0 0.2rem; }
+    .hk-byline { font-size: 0.9rem; color: var(--doc-gray); margin-bottom: 1.5rem; }
+    .hk-byline-name { display: inline; font-weight: 700; color: var(--doc-ink); }
+    .hk-byline-name::after { content: ' · '; font-weight: 400; color: var(--doc-gray); }
+    .hk-byline-meta { display: inline; }
+    .hk-byline > div { display: inline; }
 
-    /* ── HERO ── */
-    .hk-hero {
-        position: relative; min-height: min(88vh, 860px);
-        display: flex; align-items: flex-end;
-        background: var(--hk-ink); color: #fff; overflow: hidden;
-    }
-    .hk-hero-img {
-        position: absolute; inset: 0; width: 100%; height: 100%;
-        object-fit: cover; object-position: 72% 22%;
-    }
-    .hk-hero::after {
-        content: ''; position: absolute; inset: 0;
-        background:
-            linear-gradient(90deg, rgba(11,11,12,0.96) 0%, rgba(11,11,12,0.82) 38%, rgba(11,11,12,0.15) 72%, rgba(11,11,12,0.05) 100%),
-            linear-gradient(0deg, rgba(11,11,12,0.92) 0%, rgba(11,11,12,0) 45%);
-    }
-    /* Side variant: photo on the right, text on solid black at left */
-    .hk-hero--side .hk-hero-img { left: auto; right: 0; width: 64%; object-position: 55% 25%; }
-    .hk-hero--side::after {
-        background:
-            linear-gradient(90deg, rgba(11,11,12,1) 0%, rgba(11,11,12,1) 36%, rgba(11,11,12,0.55) 50%, rgba(11,11,12,0) 66%),
-            linear-gradient(0deg, rgba(11,11,12,0.85) 0%, rgba(11,11,12,0) 40%);
-    }
+    /* ── KEY FIGURES (as a table) ── */
+    .hk-stats-inner { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--doc-rule); border-right: none; border-bottom: none; margin-bottom: 1.75rem; }
+    .hk-stat { padding: 0.6rem 0.7rem; border-right: 1px solid var(--doc-rule); border-bottom: 1px solid var(--doc-rule); }
+    .hk-stat-value { display: block; font-weight: 700; font-size: 1.15rem; color: #000; font-variant-numeric: tabular-nums; }
+    .hk-stat-label { display: block; font-size: 0.78rem; line-height: 1.4; color: var(--doc-gray); margin-top: 0.2rem; }
 
-    .hk-hero-inner {
-        position: relative; z-index: 1; width: 100%; max-width: 1180px;
-        margin: 0 auto; padding: 8rem 2rem 3.5rem;
-    }
-    .hk-kicker { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
-    .hk-chip {
-        font-family: var(--hk-sans); font-size: 0.68rem; font-weight: 700;
-        letter-spacing: 0.16em; text-transform: uppercase;
-        padding: 0.4rem 0.7rem; border-radius: 2px;
-    }
-    .hk-chip.red { background: var(--hk-red); color: #fff; }
-    .hk-chip.ghost { border: 1px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.85); }
-    .hk-hero h1 {
-        font-family: var(--hk-display); font-weight: 800; text-transform: uppercase;
-        font-size: clamp(3rem, 8.5vw, 7rem); line-height: 0.9; letter-spacing: -0.01em;
-        max-width: 11ch; margin: 0 0 1.4rem;
-    }
-    .hk-hero h1 em { font-style: normal; color: var(--hk-red); }
-    .hk-dek {
-        font-family: var(--hk-serif); font-size: clamp(1.1rem, 2vw, 1.4rem);
-        line-height: 1.45; color: rgba(255,255,255,0.82); max-width: 34ch; margin: 0 0 2rem;
-    }
-    .hk-asof { font-family: var(--hk-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin: -1.4rem 0 2rem; }
-    .hk-byline { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; font-family: var(--hk-sans); }
-    .hk-avatar {
-        width: 44px; height: 44px; border-radius: 50%; background: var(--hk-red);
-        display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em;
-        flex-shrink: 0;
-    }
-    .hk-byline-name { font-weight: 700; font-size: 0.95rem; }
-    .hk-byline-meta { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 0.15rem; }
-    .hk-hero-credit {
-        position: absolute; right: 1.25rem; bottom: 0.9rem; z-index: 1;
-        font-family: var(--hk-sans); font-size: 0.66rem; color: rgba(255,255,255,0.55);
-    }
-    .hk-hero-credit a { color: inherit; }
-
-    /* ── STAT BAND ── */
-    .hk-stats { background: var(--hk-ink); color: #fff; border-top: 1px solid rgba(255,255,255,0.08); }
-    .hk-stats-inner {
-        max-width: 1180px; margin: 0 auto; padding: 0 2rem;
-        display: grid; grid-template-columns: repeat(3, 1fr);
-    }
-    .hk-stat { padding: 2rem 1.75rem 2.1rem; border-left: 1px solid rgba(255,255,255,0.1); }
-    .hk-stat:first-child { border-left: none; padding-left: 0; }
-    .hk-stat-value {
-        font-family: var(--hk-display); font-weight: 800; font-size: clamp(2.8rem, 5vw, 4rem);
-        line-height: 1; color: var(--hk-red); display: block;
-    }
-    .hk-stat-label {
-        font-family: var(--hk-sans); font-size: 0.8rem; line-height: 1.5;
-        color: rgba(255,255,255,0.7); display: block; margin-top: 0.6rem; max-width: 30ch;
-    }
-
-    /* ── LAYOUT ── */
-    .hk-layout {
-        max-width: 1180px; margin: 0 auto; padding: 4rem 2rem 2rem;
-        display: grid; grid-template-columns: 210px minmax(0, 720px); gap: 4rem; justify-content: center;
-    }
-    .hk-toc { position: sticky; top: 96px; align-self: start; font-family: var(--hk-sans); }
-    .hk-toc-title {
-        font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-        color: var(--hk-muted); margin-bottom: 1rem;
-    }
-    .hk-toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--hk-line); }
-    .hk-toc a {
-        display: flex; gap: 0.6rem; padding: 0.5rem 0 0.5rem 1rem; margin-left: -2px;
-        border-left: 2px solid transparent; text-decoration: none;
-        font-size: 0.85rem; color: var(--hk-muted); line-height: 1.35;
-        transition: color .2s, border-color .2s;
-    }
-    .hk-toc a span { font-family: var(--hk-display); font-weight: 700; color: #B5B3AE; }
-    .hk-toc a:hover { color: var(--hk-text); }
-    .hk-toc a.active { color: var(--hk-ink); font-weight: 600; border-left-color: var(--hk-red); }
-    .hk-toc a.active span { color: var(--hk-red); }
-
-    /* ── ARTICLE ── */
-    .hk-article { min-width: 0; }
-    .hk-article p, .hk-article li {
-        font-family: var(--hk-serif); font-size: 1.14rem; line-height: 1.75; color: var(--hk-text);
-    }
-    .hk-article p { margin: 0 0 1.5rem; }
-    .hk-article strong { font-weight: 600; color: var(--hk-ink); }
-    .hk-dropcap::first-letter {
-        font-family: var(--hk-serif); font-weight: 600; font-size: 4.4rem; float: left;
-        line-height: 0.82; margin: 0.06em 0.12em 0 0; color: var(--hk-red);
-    }
-
-    .hk-section { scroll-margin-top: 90px; }
-    .hk-section + .hk-section { margin-top: 4.5rem; }
-    .hk-section-head { margin-bottom: 1.75rem; }
-    .hk-section-num {
-        font-family: var(--hk-display); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.12em;
-        color: var(--hk-red); display: flex; align-items: center; gap: 0.75rem;
-    }
-    .hk-section-num::after { content: ''; height: 2px; width: 48px; background: var(--hk-red); }
-    .hk-section-head h2 {
-        font-family: var(--hk-display); font-weight: 800; text-transform: uppercase;
-        font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 0.95; color: var(--hk-ink);
-        margin: 0.5rem 0 0;
-    }
-    .hk-article h3 {
-        font-family: var(--hk-display); font-weight: 700; text-transform: uppercase;
-        font-size: 1.65rem; letter-spacing: 0.01em; line-height: 1.05; color: var(--hk-ink);
-        margin: 3rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--hk-line);
-    }
-    .hk-article p.hk-closing { margin: 3rem 0 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--hk-line); font-size: 1.2rem; line-height: 1.6; }
-    .hk-article p.hk-closing strong { font-weight: 700; color: var(--hk-ink); }
-    .hk-article p.hk-subhead { font-family: var(--hk-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hk-muted); margin: -0.4rem 0 1rem; }
-    .hk-article ul.hk-list { margin: 0 0 1.6rem; padding: 0; list-style: none; }
-    .hk-article ul.hk-list li { position: relative; padding-left: 1.4rem; margin-bottom: 0.75rem; }
-    .hk-article ul.hk-list li::before {
-        content: ''; position: absolute; left: 0; top: 0.72em; width: 8px; height: 8px; background: var(--hk-red);
-    }
-
-    /* Pull quote */
-    .hk-quote {
-        margin: 2.75rem 0; padding: 0.25rem 0 0.25rem 1.6rem; border-left: 5px solid var(--hk-red);
-    }
-    .hk-quote p {
-        font-family: var(--hk-display) !important; font-weight: 700; text-transform: uppercase;
-        font-size: clamp(1.6rem, 3.2vw, 2.15rem) !important; line-height: 1.1 !important;
-        color: var(--hk-ink) !important; margin: 0 0 0.75rem !important;
-    }
-    .hk-quote cite {
-        font-family: var(--hk-sans); font-style: normal; font-size: 0.75rem; font-weight: 700;
-        letter-spacing: 0.12em; text-transform: uppercase; color: var(--hk-muted);
-    }
-
-    /* Figures */
-    .hk-figure { margin: 2.75rem 0; }
-    .hk-figure img { width: 100%; display: block; border-radius: 3px; aspect-ratio: 3 / 2; object-fit: cover; object-position: 60% 30%; }
-    .hk-figure figcaption, .hk-bleed figcaption {
-        font-family: var(--hk-sans); font-size: 0.8rem; line-height: 1.5; color: var(--hk-muted);
-        margin-top: 0.7rem; padding-left: 0.75rem; border-left: 2px solid var(--hk-red);
-    }
-    .hk-figure figcaption a, .hk-bleed figcaption a { color: inherit; }
-    .hk-figure.split { display: grid; grid-template-columns: 0.85fr 1fr; gap: 1.5rem; align-items: end; }
-    .hk-figure.split img { aspect-ratio: 4 / 5; object-fit: cover; }
-    .hk-figure.split figcaption { margin-top: 0; }
-    .hk-figure.split .hk-fig-big {
-        font-family: var(--hk-display); font-weight: 800; font-size: 3.2rem; line-height: 0.95;
-        color: var(--hk-ink); text-transform: uppercase; display: block; margin-bottom: 0.4rem;
-    }
-    .hk-figure.split .hk-fig-big small { display: block; font-size: 1rem; color: var(--hk-red); letter-spacing: 0.08em; margin-top: 0.35rem; }
-
-    .hk-bleed { margin: 4rem 0 0; position: relative; }
-    .hk-bleed-img {
-        height: min(62vh, 560px); background-size: cover; background-position: center 55%;
-        position: relative;
-    }
-    .hk-bleed-img::after {
-        content: ''; position: absolute; inset: 0;
-        background:
-            linear-gradient(90deg, rgba(11,11,12,0.94) 0%, rgba(11,11,12,0.7) 40%, rgba(11,11,12,0.1) 75%),
-            linear-gradient(0deg, rgba(11,11,12,0.7) 0%, rgba(11,11,12,0) 50%);
-    }
-    .hk-bleed-text {
-        position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; color: #fff;
-        max-width: 1180px; margin: 0 auto; padding: 0 2rem 2.5rem;
-        font-family: var(--hk-display); font-weight: 800; text-transform: uppercase;
-        font-size: clamp(2rem, 5vw, 3.6rem); line-height: 0.95;
-    }
-    .hk-bleed-text span { color: var(--hk-red); }
-    .hk-bleed figcaption { max-width: 1180px; margin: 0.7rem auto 0; padding-left: 0.75rem; margin-left: max(2rem, calc((100% - 1180px) / 2 + 2rem)); }
-
-    /* HockeyStats cards */
-    .hk-cards { margin: 2rem 0 2.25rem; }
-    .hk-cards-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
-    .hk-cards-grid.two { grid-template-columns: 1fr 1fr; }
-    .hk-cards img { display: block; width: 100%; height: auto; border-radius: 6px; }
-    .hk-cards figcaption {
-        font-family: var(--hk-sans); font-size: 0.8rem; line-height: 1.5; color: var(--hk-muted);
-        margin-top: 0.7rem; padding-left: 0.75rem; border-left: 2px solid var(--hk-red);
-    }
-    .hk-cards.core .hk-cards-grid { gap: 1.25rem; }
-    .hk-cards.core img { border: 3px solid var(--hk-red); border-radius: 8px; }
-    @media (max-width: 720px) { .hk-cards-grid.two { grid-template-columns: 1fr; } }
-
-    /* ── TABS ── */
-    .hk-tabs { background: var(--hk-paper); border-bottom: 1px solid var(--hk-line); }
-    .hk-tabs-inner {
-        max-width: 1180px; margin: 0 auto; padding: 0 2rem;
-        display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none;
-    }
-    .hk-tabs-inner::-webkit-scrollbar { display: none; }
-    .hk-tab {
-        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.55rem;
-        padding: 1.15rem 1.1rem 1.05rem; text-decoration: none; white-space: nowrap;
-        font-family: var(--hk-display); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.06em; text-transform: uppercase;
-        color: var(--hk-muted); border-bottom: 3px solid transparent; transition: color .2s, border-color .2s;
-    }
-    .hk-tab:hover { color: var(--hk-ink); }
-    .hk-tab[aria-selected="true"] { color: var(--hk-ink); border-bottom-color: var(--hk-red); }
-    .hk-tab-count {
-        font-family: var(--hk-sans); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em;
-        padding: 0.15rem 0.45rem; border-radius: 999px; background: #ECEAE5; color: var(--hk-muted);
-    }
-    .hk-tab[aria-selected="true"] .hk-tab-count { background: var(--hk-red); color: #fff; }
+    /* ── TABS (document tabs) ── */
+    .hk-tabs { border-bottom: 1px solid var(--doc-rule); margin-bottom: 2rem; }
+    .hk-tabs-inner { display: flex; gap: 1.5rem; overflow-x: auto; }
+    .hk-tab { display: inline-block; padding: 0.5rem 0; text-decoration: none; white-space: nowrap; font-size: 0.9rem; color: var(--doc-gray); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .hk-tab:hover { color: var(--doc-ink); }
+    .hk-tab[aria-selected="true"] { color: var(--doc-link); border-bottom-color: var(--doc-link); font-weight: 700; }
+    .hk-tab-count { font-weight: 400; color: var(--doc-gray); margin-left: 0.2rem; }
+    .hk-tab-count::before { content: '('; }
+    .hk-tab-count::after { content: ')'; }
     .hk-panel[hidden] { display: none !important; }
 
-    .hk-view { max-width: 1180px; margin: 0 auto; padding: 3rem 2rem 4rem; font-family: var(--hk-sans); }
-    .hk-view-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
-    .hk-view-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--hk-red); }
-    .hk-view-head h2 {
-        font-family: var(--hk-display); font-weight: 800; text-transform: uppercase;
-        font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 0.95; color: var(--hk-ink); margin: 0.4rem 0 0;
-    }
-    .hk-view-sub { font-size: 0.86rem; line-height: 1.55; color: var(--hk-muted); max-width: 62ch; margin-top: 0.7rem; }
-    .hk-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .hk-filter {
-        font-family: var(--hk-sans); font-size: 0.78rem; font-weight: 600; cursor: pointer;
-        padding: 0.5rem 0.85rem; border-radius: 999px; border: 1px solid var(--hk-line); background: #fff; color: var(--hk-text);
-        transition: background .15s, color .15s, border-color .15s;
-    }
-    .hk-filter:hover { border-color: var(--hk-ink); }
-    .hk-filter[aria-pressed="true"] { background: var(--hk-ink); border-color: var(--hk-ink); color: #fff; }
+    /* ── CONTENTS (table of contents) ── */
+    .hk-toc { margin: 0 0 2rem; }
+    .hk-toc-title { font-size: 0.95rem; font-weight: 700; color: #000; margin-bottom: 0.3rem; }
+    .hk-toc ol { margin: 0; padding-left: 1.5rem; list-style: none; }
+    .hk-toc li { padding: 0.1rem 0; font-size: 0.95rem; }
+    .hk-toc a { color: var(--doc-link); text-decoration: underline; }
+    .hk-toc a span { display: inline-block; min-width: 1.8rem; color: var(--doc-ink); text-decoration: none; }
 
-    /* Card gallery */
-    .hk-gal-group + .hk-gal-group { margin-top: 3rem; }
-    .hk-gal-group[hidden] { display: none; }
-    .hk-gal-title {
-        display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--hk-ink);
-        font-family: var(--hk-display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; color: var(--hk-ink);
-    }
-    .hk-gal-title small { font-family: var(--hk-sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; color: var(--hk-muted); text-transform: none; }
-    .hk-gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-    .hk-gal .wide { grid-column: 1 / -1; }
-    .hk-gal-item { margin: 0; }
-    .hk-gal-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 9px; }
-    .hk-gal-btn img { display: block; width: 100%; height: auto; border: 3px solid var(--hk-red); border-radius: 9px; transition: transform .2s, box-shadow .2s; }
-    .hk-gal-btn:hover img, .hk-gal-btn:focus-visible img { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(11,11,12,0.22); }
-    .hk-gal-cap { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.55rem; font-size: 0.82rem; }
-    .hk-gal-cap b { color: var(--hk-ink); }
-    .hk-gal-cap span { color: var(--hk-muted); }
-    .hk-gal-src { margin-top: 2.5rem; font-size: 0.78rem; color: var(--hk-muted); }
-    .hk-cards-analytics { max-width: 760px; margin-top: 4rem; padding-top: 2.5rem; border-top: 2px solid var(--hk-ink); }
-    .hk-sql { max-width: 980px; margin-top: 4.5rem; padding-top: 2.5rem; border-top: 2px solid var(--hk-ink); }
-    .hk-sql-title { font-family: var(--hk-display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 0.95; color: var(--hk-ink); margin: 0.4rem 0 0; }
-    .hk-sql-item { margin-top: 2.75rem; }
-    .hk-sql-item h3 { font-family: var(--hk-display); font-weight: 700; text-transform: uppercase; font-size: 1.5rem; color: var(--hk-ink); margin: 0 0 0.4rem; }
-    .hk-sql-item > p { font-size: 0.92rem; line-height: 1.6; color: var(--hk-text); margin: 0 0 1rem; max-width: 75ch; }
-    .hk-sql-fig { margin: 0 0 1.25rem; }
-    .hk-sql-fig img { border: 1px solid var(--hk-line) !important; border-radius: 6px !important; }
-    .hk-sql-proof { max-width: 760px; }
-    .hk-sql-fig figcaption { font-size: 0.78rem; color: var(--hk-muted); margin-top: 0.5rem; padding-left: 0.7rem; border-left: 2px solid var(--hk-red); }
-    .hk-sql-take { background: #fff; border: 1px solid var(--hk-line); border-left: 4px solid var(--hk-red); border-radius: 3px; padding: 0.9rem 1.15rem; }
-    .hk-sql-take b { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hk-red); }
-    .hk-sql-take p { font-size: 0.95rem; line-height: 1.6; margin: 0.35rem 0 0; }
-    .hk-guide { margin-top: 2rem; background: #fff; border: 1px solid var(--hk-line); border-top: 4px solid var(--hk-red); border-radius: 4px; padding: 1.75rem 1.75rem 1.5rem; }
-    .hk-guide-title { font-family: var(--hk-display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; color: var(--hk-ink); margin-bottom: 0.75rem; }
-    .hk-guide p { font-size: 0.95rem; line-height: 1.7; color: var(--hk-text); margin: 0 0 1.5rem; max-width: 80ch; }
-    .hk-guide-cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; }
-    .hk-guide h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hk-red); margin: 0 0 0.75rem; }
-    .hk-guide dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.55rem 1rem; font-size: 0.88rem; line-height: 1.5; }
-    .hk-guide dt { font-weight: 700; color: var(--hk-ink); }
-    .hk-guide dd { margin: 0; color: var(--hk-text); }
-    .hk-guide ul { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.5; color: var(--hk-text); }
-    .hk-guide li { margin-bottom: 0.55rem; }
-    @media (max-width: 900px) { .hk-guide-cols { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) { .hk-guide { padding: 1.25rem; } .hk-guide dl { grid-template-columns: 1fr; gap: 0.15rem; } .hk-guide dd { margin-bottom: 0.6rem; } }
+    /* ── ARTICLE ── */
+    .hk-article p, .hk-article li, .hk-view p, .hk-view li { font-family: var(--doc-font); font-size: 0.95rem; line-height: 1.6; color: var(--doc-ink); }
+    .hk-article p { margin: 0 0 0.9rem; }
+    .hk-article strong { font-weight: 700; color: #000; }
+    .hk-article a, .hk-view a { color: var(--doc-link); }
 
-    .hk-lightbox { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); }
-    .hk-lightbox::backdrop { background: rgba(11,11,12,0.86); }
-    .hk-lightbox img { display: block; width: 100%; height: auto; border-radius: 10px; }
-    .hk-lightbox-close {
-        position: absolute; top: 0.6rem; right: 0.6rem; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
-        background: rgba(255,255,255,0.92); color: var(--hk-ink); font-size: 1.4rem; line-height: 1;
-    }
+    .hk-section { scroll-margin-top: 84px; }
+    .hk-section + .hk-section { margin-top: 2.25rem; }
+    .hk-section-head { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .hk-section-num, .hk-section-head h2 { font-family: var(--doc-font); font-weight: 400; font-size: 1.35rem; line-height: 1.3; color: #000; margin: 0; }
+    .hk-section-num::after { content: '.'; }
+    .hk-article h3 { font-family: var(--doc-font); font-weight: 700; font-size: 1rem; color: var(--doc-h3); margin: 1.25rem 0 0.5rem; }
+    .hk-article p.hk-subhead { font-size: 0.82rem; font-style: italic; color: var(--doc-gray); margin: -0.2rem 0 0.6rem; }
+    .hk-article p.hk-closing { margin: 1.5rem 0 1rem; }
+    .hk-article ul.hk-list { margin: 0 0 1rem; padding-left: 1.5rem; list-style: disc; }
+    .hk-article ul.hk-list li { padding: 0.1rem 0; }
 
-    /* Mock draft */
-    .hk-draft-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 2rem; }
-    .hk-draft-chip { background: var(--hk-ink); color: #fff; border-radius: 4px; padding: 0.9rem 1rem; border-top: 4px solid var(--hk-red); }
-    .hk-draft-chip .n { font-family: var(--hk-display); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--hk-red); }
-    .hk-draft-chip .who { font-weight: 700; font-size: 0.9rem; margin-top: 0.35rem; }
-    .hk-draft-chip .meta { font-size: 0.72rem; color: rgba(255,255,255,0.6); margin-top: 0.15rem; }
-    .hk-draft-round { margin-top: 2.25rem; }
-    .hk-draft-round h3 {
-        font-family: var(--hk-display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; color: var(--hk-ink);
-        margin: 0 0 0.75rem; display: flex; align-items: baseline; gap: 0.75rem;
-    }
-    .hk-draft-round h3 small { font-family: var(--hk-sans); font-size: 0.72rem; font-weight: 600; color: var(--hk-muted); text-transform: none; letter-spacing: 0.04em; }
-    .hk-draft-wrap { border: 1px solid var(--hk-line); border-radius: 6px; background: #fff; overflow-x: auto; }
-    .hk-draft { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; min-width: 860px; }
-    .hk-draft th {
-        position: sticky; top: 0; background: var(--hk-ink); color: rgba(255,255,255,0.75); text-align: left;
-        font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.75rem 0.8rem; white-space: nowrap;
-    }
-    .hk-draft th.num, .hk-draft td.num { text-align: right; }
-    .hk-draft td { padding: 0.75rem 0.8rem; border-bottom: 1px solid var(--hk-line); vertical-align: middle; color: var(--hk-text); }
-    .hk-draft tbody tr:last-child td { border-bottom: none; }
-    .hk-draft tbody tr:hover td { background: #FAF9F6; }
-    .hk-draft tr.mine td { background: #E7F5EA; }
-    .hk-draft tr.mine:hover td { background: #DCF0E0; }
-    .hk-draft tr.mine td:first-child { box-shadow: inset 4px 0 0 #2E8B4A; }
-    .hk-my-pick { display: inline-block; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: #2E8B4A; border-radius: 2px; padding: 0.1rem 0.35rem; margin-left: 0.45rem; vertical-align: 2px; }
-    .hk-pick { font-family: var(--hk-display); font-weight: 800; font-size: 1.7rem; line-height: 1; color: var(--hk-ink); width: 3.2rem; }
-    .hk-team-tag {
-        display: inline-block; min-width: 3.1rem; text-align: center; font-weight: 800; font-size: 0.74rem; letter-spacing: 0.06em;
-        padding: 0.3rem 0.45rem; border-radius: 3px; background: #EFEDE8; color: var(--hk-ink);
-    }
-    .hk-draft tr.chi .hk-team-tag { background: var(--hk-red); color: #fff; }
-    .hk-via { display: block; font-size: 0.68rem; color: var(--hk-muted); margin-top: 0.25rem; white-space: nowrap; }
-    .hk-pname { font-weight: 700; color: var(--hk-ink); font-size: 0.95rem; white-space: nowrap; }
-    .hk-pmeta { font-size: 0.72rem; color: var(--hk-muted); margin-top: 0.15rem; white-space: nowrap; }
-    .hk-pos { display: inline-block; font-weight: 700; font-size: 0.66rem; letter-spacing: 0.06em; color: var(--hk-red); margin-right: 0.35rem; }
-    .hk-club { white-space: nowrap; }
-    .hk-league { display: block; font-size: 0.72rem; color: var(--hk-muted); margin-top: 0.15rem; }
-    .hk-pts { font-weight: 800; color: var(--hk-ink); }
-    .hk-flag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hk-muted); border: 1px solid var(--hk-line); border-radius: 2px; padding: 0.05rem 0.3rem; margin-left: 0.35rem; vertical-align: 1px; }
-    .hk-draft-notes { margin-top: 1.5rem; font-size: 0.78rem; line-height: 1.6; color: var(--hk-muted); }
-    .hk-draft-empty td { text-align: center; color: var(--hk-muted); padding: 2rem; }
+    /* Figures */
+    .hk-figure { margin: 1.25rem 0; }
+    .hk-figure img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--doc-rule); }
+    .hk-figure figcaption, .hk-cards figcaption { font-size: 0.82rem; font-style: italic; color: var(--doc-gray); margin-top: 0.4rem; text-align: center; }
+    .hk-figure figcaption a { color: inherit; }
+    .hk-cards { margin: 1.25rem 0; }
+    .hk-cards-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    .hk-cards img { display: block; width: 100%; height: auto; border: 1px solid var(--doc-rule); }
 
-    @media (max-width: 900px) { .hk-draft-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 720px) {
-        .hk-tabs-inner { padding: 0 0.75rem; }
-        .hk-tab { padding: 1rem 0.8rem 0.9rem; font-size: 1rem; }
-        .hk-view { padding: 2.25rem 1.25rem 3rem; }
-        .hk-gal { grid-template-columns: 1fr; }
-        .hk-draft-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    /* Lineup card */
-    .hk-lineup {
-        background: var(--hk-ink); color: #fff; border-radius: 4px; padding: 1.6rem;
-        margin: 2rem 0 2.5rem; font-family: var(--hk-sans);
-    }
-    .hk-card-label {
-        font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-        color: rgba(255,255,255,0.55); margin-bottom: 1rem; display: flex; justify-content: space-between; gap: 1rem;
-    }
-    .hk-line { display: grid; grid-template-columns: 74px 1fr; gap: 0.75rem; align-items: center; margin-bottom: 0.7rem; }
-    .hk-line-tag { font-family: var(--hk-display); font-weight: 700; font-size: 1rem; letter-spacing: 0.06em; color: var(--hk-red); text-transform: uppercase; }
-    .hk-line-players { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-    .hk-player {
-        background: var(--hk-ink-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 3px;
-        padding: 0.65rem 0.75rem; font-weight: 600; font-size: 0.88rem; line-height: 1.25;
-    }
-    .hk-player small { display: block; font-weight: 500; font-size: 0.68rem; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.15rem; }
-    .hk-checkers { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.1); }
-    .hk-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .hk-pill {
-        font-size: 0.8rem; padding: 0.35rem 0.65rem; border-radius: 999px;
-        background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85);
-    }
-
-    /* Untouchables */
-    .hk-core { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 1.5rem 0 2rem; font-family: var(--hk-sans); }
-    .hk-core-card {
-        background: #fff; border: 1px solid var(--hk-line); border-top: 4px solid var(--hk-red);
-        border-radius: 3px; padding: 0.9rem 0.85rem 1rem;
-    }
-    .hk-core-card .pos { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; color: var(--hk-red); text-transform: uppercase; }
-    .hk-core-card .name { font-family: var(--hk-display); font-weight: 700; font-size: 1.3rem; line-height: 1.05; text-transform: uppercase; color: var(--hk-ink); margin-top: 0.3rem; }
-    .hk-core-card.pick { background: var(--hk-ink); border-color: var(--hk-ink); border-top-color: var(--hk-red); }
-    .hk-core-card.pick .name { color: #fff; }
+    /* Untouchables as a plain grid table */
+    .hk-core { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--doc-rule); border-right: none; border-bottom: none; margin: 0.5rem 0 1.25rem; }
+    .hk-core-card { padding: 0.45rem 0.6rem; border-right: 1px solid var(--doc-rule); border-bottom: 1px solid var(--doc-rule); }
+    .hk-core-card .pos { font-size: 0.75rem; color: var(--doc-gray); }
+    .hk-core-card .name { font-size: 0.95rem; font-weight: 700; color: #000; }
 
     /* Tables */
-    .hk-table-wrap { margin: 2rem 0 2.5rem; overflow-x: auto; border: 1px solid var(--hk-line); border-radius: 4px; background: #fff; }
-    .hk-table-cap {
-        font-family: var(--hk-sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em;
-        text-transform: uppercase; color: #fff; background: var(--hk-ink); padding: 0.75rem 1rem;
-    }
-    .hk-table { width: 100%; border-collapse: collapse; font-family: var(--hk-sans); font-size: 0.86rem; min-width: 560px; }
-    .hk-table th {
-        text-align: left; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-        color: var(--hk-muted); padding: 0.7rem 1rem; border-bottom: 2px solid var(--hk-ink); background: #F4F3EF;
-    }
-    .hk-table td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--hk-line); vertical-align: top; line-height: 1.5; color: var(--hk-text); }
-    .hk-table tr:last-child td { border-bottom: none; }
-    .hk-table td:first-child { font-weight: 700; color: var(--hk-ink); white-space: nowrap; }
-    .hk-table .hl { background: #FDF1F3; }
-    .hk-table .badge { display: inline-block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.4rem; border-radius: 2px; background: var(--hk-red); color: #fff; margin-left: 0.4rem; }
+    .hk-table-wrap { margin: 1rem 0 1.25rem; overflow-x: auto; }
+    .hk-table-cap { font-size: 0.85rem; font-weight: 700; color: var(--doc-ink); margin-bottom: 0.3rem; }
+    .hk-table { width: 100%; border-collapse: collapse; font-family: var(--doc-font); font-size: 0.85rem; }
+    .hk-table th { text-align: left; font-weight: 700; color: #000; background: var(--doc-cell); padding: 0.35rem 0.5rem; border: 1px solid var(--doc-rule); }
+    .hk-table td { padding: 0.35rem 0.5rem; border: 1px solid var(--doc-rule); vertical-align: top; line-height: 1.4; color: var(--doc-ink); }
+    .hk-table td:first-child { white-space: nowrap; }
+    .hk-table .hl td, .hk-table tr.hl { background: #FFF8E1; }
+    .hk-table .badge { font-size: 0.75rem; font-weight: 700; margin-left: 0.3rem; }
+    .hk-table .badge::before { content: '('; }
+    .hk-table .badge::after { content: ')'; }
 
-    /* Trade card */
-    .hk-trade { margin: 2rem 0 2.5rem; border-radius: 4px; overflow: hidden; border: 1px solid var(--hk-line); font-family: var(--hk-sans); }
-    .hk-trade-head {
-        background: var(--hk-ink); color: #fff; padding: 0.8rem 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-        font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-    }
-    .hk-trade-head .status { color: var(--hk-red); }
-    .hk-trade-body { display: grid; grid-template-columns: 1fr auto 1fr; background: #fff; }
-    .hk-trade-side { padding: 1.5rem 1.4rem; }
-    .hk-trade-side.chi { background: var(--hk-red); color: #fff; }
-    .hk-trade-team { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; margin-bottom: 0.9rem; }
-    .hk-trade-asset { font-family: var(--hk-display); font-weight: 700; font-size: 1.6rem; line-height: 1.05; text-transform: uppercase; }
-    .hk-trade-detail { font-size: 0.85rem; line-height: 1.5; margin-top: 0.35rem; opacity: 0.85; }
-    .hk-trade-side .hk-trade-asset + .hk-trade-asset { margin-top: 0.9rem; }
-    .hk-trade-swap {
-        display: grid; place-items: center; padding: 0 0.9rem; background: #fff;
-        font-family: var(--hk-display); font-weight: 800; font-size: 1.6rem; color: var(--hk-red);
-    }
+    /* Players to avoid */
+    .hk-grid-2 { margin: 0.5rem 0 1.25rem; }
+    .hk-avoid { margin-bottom: 0.9rem; }
+    .hk-avoid-top { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.2rem; }
+    .hk-avoid-top > div { display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap; }
+    .hk-avoid-name { font-weight: 700; font-size: 0.95rem; color: #000; }
+    .hk-avoid-team { font-size: 0.9rem; color: var(--doc-gray); }
+    .hk-avoid-team::before { content: '('; }
+    .hk-avoid-team::after { content: ')'; }
+    .hk-pass { font-size: 0.85rem; font-weight: 700; color: #C5221F; }
+    .hk-pass::before { content: '— '; color: var(--doc-gray); font-weight: 400; }
 
-    /* Avoid + team cards */
-    .hk-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0 2rem; }
-    .hk-avoid { background: #fff; border: 1px solid var(--hk-line); border-radius: 4px; padding: 1.4rem; }
-    .hk-avoid-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.8rem; }
-    .hk-avoid-name { font-family: var(--hk-display); font-weight: 700; font-size: 1.55rem; line-height: 1; text-transform: uppercase; color: var(--hk-ink); }
-    .hk-avoid-team { font-family: var(--hk-sans); font-size: 0.75rem; color: var(--hk-muted); margin-top: 0.3rem; }
-    .hk-pass {
-        font-family: var(--hk-sans); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-        border: 2px solid var(--hk-red); color: var(--hk-red); padding: 0.25rem 0.5rem; border-radius: 2px; white-space: nowrap;
-    }
-    .hk-avoid p { font-size: 1rem !important; line-height: 1.65 !important; margin: 0 !important; }
-
-    .hk-teams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 1.5rem 0 1.25rem; }
-    .hk-team { background: #fff; border: 1px solid var(--hk-line); border-radius: 4px; padding: 1rem; font-family: var(--hk-sans); }
-    .hk-team-name { font-family: var(--hk-display); font-weight: 700; font-size: 1.2rem; text-transform: uppercase; color: var(--hk-ink); line-height: 1.1; }
-    .hk-team-flag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--hk-red); padding: 0.15rem 0.35rem; border-radius: 2px; margin-top: 0.4rem; }
-    .hk-team-rec { font-size: 0.74rem; font-weight: 700; color: var(--hk-red); margin-top: 0.3rem; }
-    .hk-team p { font-family: var(--hk-sans) !important; font-size: 0.84rem !important; line-height: 1.5 !important; color: var(--hk-muted) !important; margin: 0.5rem 0 0 !important; }
-
-    /* Free-agent board */
-    .hk-fa { margin: 1.5rem 0 2rem; border: 1px solid var(--hk-line); border-radius: 4px; background: #fff; overflow: hidden; }
-    .hk-fa-row { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--hk-line); }
-    .hk-fa-row:last-child { border-bottom: none; }
-    .hk-fa-name { font-family: var(--hk-display); font-weight: 700; font-size: 1.25rem; text-transform: uppercase; color: var(--hk-ink); line-height: 1.05; }
-    .hk-fa-meta { font-family: var(--hk-sans); font-size: 0.72rem; color: var(--hk-red); font-weight: 700; letter-spacing: 0.06em; margin-top: 0.25rem; }
-    .hk-fa-row p { font-size: 1rem !important; line-height: 1.6 !important; margin: 0 !important; }
-    .hk-fa-row.top { background: var(--hk-ink); }
-    .hk-fa-row.top .hk-fa-name, .hk-fa-row.top p { color: #fff !important; }
-
-    /* Related */
-    .hk-related { margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--hk-ink); }
-    .hk-related-title { font-family: var(--hk-display); font-weight: 800; text-transform: uppercase; font-size: 1.8rem; color: var(--hk-ink); margin-bottom: 1.25rem; }
-    .hk-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .hk-rel { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--hk-line); border-radius: 4px; overflow: hidden; text-decoration: none; transition: transform .2s, box-shadow .2s; }
-    .hk-rel:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11,11,12,0.12); }
-    .hk-rel-img { aspect-ratio: 16 / 10; background: var(--hk-ink); position: relative; overflow: hidden; }
-    .hk-rel-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hk-rel-fallback { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0.8rem; font-family: var(--hk-display); font-weight: 800; text-transform: uppercase; color: #fff; font-size: 1.6rem; line-height: 0.9; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 12px), var(--hk-ink); }
-    .hk-rel-body { padding: 0.9rem 1rem 1.1rem; font-family: var(--hk-sans); }
-    .hk-rel-meta { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hk-red); }
-    .hk-rel-title { font-family: var(--hk-display); font-weight: 700; text-transform: uppercase; font-size: 1.15rem; line-height: 1.02; color: var(--hk-ink); margin-top: 0.35rem; }
-    @media (max-width: 720px) { .hk-related-grid { grid-template-columns: 1fr; } }
+    /* Rebuilding teams */
+    .hk-teams { margin: 0.5rem 0 1.25rem; }
+    .hk-team { margin-bottom: 0.7rem; }
+    .hk-team-name { display: inline; font-weight: 700; font-size: 0.95rem; color: #000; }
+    .hk-team-rec { display: inline; font-size: 0.9rem; color: var(--doc-gray); }
+    .hk-team-rec::before { content: ' — '; }
+    .hk-team-flag { display: inline; font-size: 0.8rem; font-weight: 700; margin-left: 0.3rem; }
+    .hk-team p { margin: 0.15rem 0 0 !important; }
 
     /* Author + sources */
-    .hk-endcard {
-        margin-top: 4rem; background: var(--hk-ink); color: #fff; border-radius: 4px; padding: 1.75rem;
-        display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: start; font-family: var(--hk-sans);
-    }
-    .hk-endcard .hk-avatar { width: 56px; height: 56px; font-size: 1rem; }
-    .hk-endcard-name { font-family: var(--hk-display); font-weight: 700; font-size: 1.4rem; text-transform: uppercase; }
-    .hk-endcard p { font-family: var(--hk-sans) !important; font-size: 0.9rem !important; line-height: 1.6 !important; color: rgba(255,255,255,0.75) !important; margin: 0.35rem 0 0 !important; }
-    .hk-endcard .disclaimer { font-size: 0.75rem !important; color: rgba(255,255,255,0.5) !important; margin-top: 0.9rem !important; }
-
-    .hk-sources { margin-top: 2rem; border-top: 2px solid var(--hk-ink); font-family: var(--hk-sans); }
-    .hk-sources summary {
-        cursor: pointer; list-style: none; padding: 1.1rem 0; display: flex; justify-content: space-between; align-items: center;
-        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hk-ink);
-    }
-    .hk-sources summary::-webkit-details-marker { display: none; }
-    .hk-sources summary::after { content: '+'; font-size: 1.3rem; color: var(--hk-red); font-weight: 400; }
-    .hk-sources[open] summary::after { content: '−'; }
-    .hk-sources ol { columns: 2; column-gap: 2rem; margin: 0 0 1.5rem; padding-left: 1.4rem; }
-    .hk-sources li { font-family: var(--hk-sans) !important; font-size: 0.8rem !important; line-height: 1.5 !important; color: var(--hk-muted) !important; margin-bottom: 0.35rem; break-inside: avoid; }
-    .hk-credits { font-family: var(--hk-sans) !important; font-size: 0.75rem !important; line-height: 1.6 !important; color: var(--hk-muted) !important; padding-bottom: 3rem; }
+    .hk-endcard { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--doc-rule); }
+    .hk-endcard-name { font-weight: 700; font-size: 0.95rem; color: #000; }
+    .hk-endcard p { margin: 0.2rem 0 0 !important; }
+    .hk-endcard .disclaimer { font-size: 0.82rem !important; font-style: italic; color: var(--doc-gray) !important; }
+    .hk-sources { margin-top: 1.5rem; }
+    .hk-sources summary { cursor: pointer; font-size: 1.35rem; color: #000; padding: 0.3rem 0; }
+    .hk-sources ol { margin: 0.5rem 0 1rem; padding-left: 1.5rem; }
+    .hk-sources li { font-size: 0.85rem !important; line-height: 1.5 !important; padding: 0.05rem 0; }
+    .hk-credits { font-size: 0.8rem !important; color: var(--doc-gray) !important; }
     .hk-credits a { color: inherit; }
 
-    @media (max-width: 1000px) {
-        .hk-layout { grid-template-columns: minmax(0, 720px); }
-        .hk-toc { display: none; }
-    }
-    @media (max-width: 720px) {
-        .hk-hero-inner { padding: 7rem 1.25rem 2.5rem; }
-        .hk-hero::after { background: linear-gradient(0deg, rgba(11,11,12,0.97) 0%, rgba(11,11,12,0.75) 50%, rgba(11,11,12,0.2) 100%); }
-        .hk-hero--side .hk-hero-img { width: 100%; object-position: 55% 20%; }
-        .hk-hero--side::after { background: linear-gradient(0deg, rgba(11,11,12,0.97) 0%, rgba(11,11,12,0.8) 55%, rgba(11,11,12,0.35) 100%); }
-        .hk-stats-inner { grid-template-columns: 1fr; padding: 0 1.25rem; }
-        .hk-stat { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding: 1.4rem 0; }
-        .hk-stat:first-child { border-top: none; }
-        .hk-layout { padding: 2.75rem 1.25rem 1rem; }
-        .hk-article p, .hk-article li { font-size: 1.06rem; }
+    /* Related */
+    .hk-related { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--doc-rule); }
+    .hk-related-title { font-family: var(--doc-font); font-weight: 400; font-size: 1.35rem; color: #000; margin: 0 0 0.5rem; }
+    .hk-related-grid { display: block; padding-left: 1.5rem; }
+    .hk-rel { display: list-item; list-style: disc; color: var(--doc-link); text-decoration: underline; font-size: 0.95rem; padding: 0.1rem 0; }
+    .hk-rel-img { display: none; }
+    .hk-rel-body, .hk-rel-title { display: inline; }
+    .hk-rel-meta { display: none; }
+
+    /* ── PLAYER CARDS + MOCK DRAFT VIEWS ── */
+    .hk-view { font-family: var(--doc-font); color: var(--doc-ink); }
+    .hk-view-head { margin-bottom: 1.25rem; }
+    .hk-view-kicker { font-size: 0.78rem; color: var(--doc-gray); }
+    .hk-view-head h2, .hk-sql-title { font-family: var(--doc-font); font-weight: 400; font-size: 1.5rem; line-height: 1.3; color: #000; margin: 0.2rem 0 0.6rem; }
+    .hk-view-sub { margin: 0 0 0.8rem; }
+    .hk-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .hk-filter { font-family: var(--doc-font); font-size: 0.82rem; cursor: pointer; padding: 0.3rem 0.65rem; border: 1px solid var(--doc-rule); border-radius: 4px; background: #fff; color: var(--doc-ink); }
+    .hk-filter:hover { background: var(--doc-cell); }
+    .hk-filter[aria-pressed="true"] { background: #E8F0FE; border-color: var(--doc-link); color: var(--doc-link); font-weight: 700; }
+
+    .hk-gal-group + .hk-gal-group { margin-top: 1.75rem; }
+    .hk-gal-group[hidden] { display: none; }
+    .hk-gal-title { font-size: 1.1rem; font-weight: 700; color: #000; margin-bottom: 0.6rem; }
+    .hk-gal-title small { font-size: 0.82rem; font-weight: 400; color: var(--doc-gray); margin-left: 0.4rem; }
+    .hk-gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+    .hk-gal .wide { grid-column: 1 / -1; }
+    .hk-gal-item { margin: 0; }
+    .hk-gal-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    .hk-gal-btn img { display: block; width: 100%; height: auto; border: 1px solid var(--doc-rule); }
+    .hk-gal-cap { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.35rem; font-size: 0.82rem; }
+    .hk-gal-cap b { color: #000; }
+    .hk-gal-cap span { color: var(--doc-gray); }
+    .hk-gal-src { margin-top: 1.25rem; font-size: 0.82rem !important; color: var(--doc-gray) !important; }
+
+    .hk-guide { margin-top: 1.75rem; }
+    .hk-guide-title { font-size: 1.35rem; color: #000; margin-bottom: 0.5rem; }
+    .hk-guide p { margin: 0 0 1rem; }
+    .hk-guide-cols { display: block; }
+    .hk-guide h4 { font-size: 1rem; font-weight: 700; color: var(--doc-h3); margin: 1rem 0 0.4rem; }
+    .hk-guide dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; border: 1px solid var(--doc-rule); border-bottom: none; font-size: 0.85rem; line-height: 1.45; }
+    .hk-guide dt { font-weight: 700; background: var(--doc-cell); padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--doc-rule); border-right: 1px solid var(--doc-rule); }
+    .hk-guide dd { margin: 0; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--doc-rule); }
+    .hk-guide ul { margin: 0; padding-left: 1.5rem; list-style: disc; }
+
+    .hk-cards-analytics, .hk-sql { margin-top: 2.25rem; }
+    .hk-sql-item { margin-top: 1.5rem; }
+    .hk-sql-item h3 { font-family: var(--doc-font); font-weight: 700; font-size: 1rem; color: var(--doc-h3); margin: 0 0 0.4rem; }
+    .hk-sql-item > p { margin: 0 0 0.7rem; }
+    .hk-sql-fig { margin: 0 0 0.9rem; }
+    .hk-sql-fig figcaption { font-size: 0.82rem; font-style: italic; color: var(--doc-gray); margin-top: 0.35rem; text-align: center; }
+    .hk-sql-take { margin-top: 0.5rem; }
+    .hk-sql-take b { font-size: 0.95rem; font-weight: 700; color: #000; }
+    .hk-sql-take b::after { content: ':'; }
+    .hk-sql-take p { display: inline; margin: 0 0 0 0.25rem; }
+
+    /* Mock draft */
+    .hk-draft-round { margin-top: 1.5rem; }
+    .hk-draft-round h3 { font-family: var(--doc-font); font-weight: 700; font-size: 1.1rem; color: #000; margin: 0 0 0.5rem; }
+    .hk-draft-round h3 small { font-size: 0.82rem; font-weight: 400; color: var(--doc-gray); margin-left: 0.4rem; }
+    .hk-draft-wrap { overflow-x: auto; }
+    .hk-draft { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; min-width: 760px; }
+    .hk-draft th { background: var(--doc-cell); color: #000; text-align: left; font-weight: 700; padding: 0.35rem 0.45rem; border: 1px solid var(--doc-rule); white-space: nowrap; }
+    .hk-draft th.num, .hk-draft td.num { text-align: right; }
+    .hk-draft td { padding: 0.35rem 0.45rem; border: 1px solid var(--doc-rule); vertical-align: top; color: var(--doc-ink); }
+    .hk-draft tr.chi td { background: #FFF8E1; }
+    .hk-draft tr.mine td { background: #E6F4EA; }
+    .hk-my-pick { font-size: 0.72rem; font-weight: 700; color: #188038; margin-left: 0.35rem; }
+    .hk-my-pick::before { content: '('; }
+    .hk-my-pick::after { content: ')'; }
+    .hk-pick { font-weight: 700; }
+    .hk-team-tag { font-weight: 700; }
+    .hk-via, .hk-league { display: block; font-size: 0.72rem; color: var(--doc-gray); white-space: nowrap; }
+    .hk-pname { font-weight: 700; color: #000; white-space: nowrap; }
+    .hk-pmeta { font-size: 0.72rem; color: var(--doc-gray); white-space: nowrap; }
+    .hk-pos { font-weight: 700; margin-right: 0.3rem; }
+    .hk-club { white-space: nowrap; }
+    .hk-pts { font-weight: 700; }
+    .hk-flag { font-size: 0.68rem; color: var(--doc-gray); margin-left: 0.3rem; }
+    .hk-draft-notes { margin-top: 1rem; font-size: 0.82rem !important; color: var(--doc-gray) !important; }
+    .hk-draft-empty td { text-align: center; color: var(--doc-gray); padding: 1.5rem; }
+
+    .hk-lightbox { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); }
+    .hk-lightbox::backdrop { background: rgba(32,33,36,0.85); }
+    .hk-lightbox img { display: block; width: 100%; height: auto; background: #fff; }
+    .hk-lightbox-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--doc-rule); cursor: pointer; background: #fff; color: var(--doc-ink); font-size: 1.3rem; line-height: 1; }
+
+    @media (max-width: 900px) {
+        .doc-wrap { padding: 0; }
+        .doc-page { padding: 2rem 1.25rem 2.5rem; box-shadow: none; }
+        .hk-stats-inner { grid-template-columns: 1fr; }
         .hk-core { grid-template-columns: repeat(2, 1fr); }
-        .hk-grid-2, .hk-teams { grid-template-columns: 1fr; }
-        .hk-figure.split { grid-template-columns: 1fr; }
-        .hk-trade-body { grid-template-columns: 1fr; }
-        .hk-trade-swap { padding: 0.5rem; transform: rotate(90deg); }
-        .hk-line { grid-template-columns: 1fr; gap: 0.35rem; }
-        .hk-line-players { grid-template-columns: 1fr; }
-        .hk-fa-row { grid-template-columns: 1fr; gap: 0.4rem; }
-        .hk-sources ol { columns: 1; }
-        .hk-bleed-text { padding: 0 1.25rem 1.75rem; }
-        .hk-bleed figcaption { margin-left: 1.25rem; margin-right: 1.25rem; }
-        .hk-endcard { grid-template-columns: 1fr; }
+        .hk-gal { grid-template-columns: 1fr; }
+        .hk-guide dl { grid-template-columns: 1fr; }
+        .hk-guide dt { border-right: none; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
     html { scroll-behavior: smooth; }
 </style>
 {% endblock %}
@@ -546,9 +242,10 @@
 
 <div class="hk-progress" id="hkProgress" aria-hidden="true"></div>
 
+<div class="doc-wrap"><div class="doc-page">
+
 <!-- HERO -->
-<header class="hk-hero hk-hero--side">
-    <img class="hk-hero-img" src="{{ url_for('static', filename='img/blackhawks/hero_bedard.jpg') }}" alt="Connor Bedard skating in the Blackhawks white road jersey">
+<header class="hk-hero">
     <div class="hk-hero-inner">
         <div class="hk-kicker">
             <span class="hk-chip red">Hockey Operations</span>
@@ -1197,7 +894,6 @@
         </details>
 
         <p class="hk-credits"><strong>Photo credits.</strong>
-            Header: Connor Bedard, Jenn G / <a href="https://commons.wikimedia.org/wiki/File:Bedard_12_14_(53402283651).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped.
             Jason Dickinson: Jenn G / <a href="https://commons.wikimedia.org/wiki/File:Jason_Dickinson_Blackhawks.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped.
             United Center: Hendrik Seis / <a href="https://commons.wikimedia.org/wiki/File:United_Center_-_Chicago_Blackhawks_03.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.
             Sleeman Centre: Jfvoll / <a href="https://commons.wikimedia.org/wiki/File:Sleeman_Centre_-_Interior_2015.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.
@@ -1422,6 +1118,8 @@
         <p class="hk-draft-notes">Source: Tankathon 2027 NHL Mock Draft, viewed {{ mock.viewed }}; prospect rankings last updated Nov. 9. Picks 2 and 3 are switched from Tankathon’s version (Privalov to Chicago, Skvortsov to Pittsburgh) to reflect my pick of Skvortsov. “Via” marks a traded pick and the team it originally belonged to. * Four games or fewer. “25-26” marks a player whose listed stats are from 2025-26. Goalies show goals-against average and save percentage. Team abbreviations are used in place of logos.</p>
     </section>
 </div>
+
+</div></div>
 
 <dialog class="hk-lightbox" id="hkLightbox" aria-label="Enlarged card">
     <button type="button" class="hk-lightbox-close" aria-label="Close">×</button>

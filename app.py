@@ -121,7 +121,9 @@ def sorted_posts():
 def index():
     """Home page."""
     profile = load_profile()
-    return render_template('index.html', profile=profile, posts=sorted_posts())
+    # Home page is MLB-only; hockey projects are listed on the blog only.
+    posts = [p for p in sorted_posts() if p.get('category') != 'hockey']
+    return render_template('index.html', profile=profile, posts=posts)
 
 
 @app.route('/blog')
@@ -301,15 +303,12 @@ def brewers_offseason_2027():
     return render_template('projects/brewers_offseason_2027.html')
 
 
-# HIDDEN: Blackhawks project is off the site. Its blog entry is saved in
-# data/hidden_posts.json and the page is still in templates/projects/.
-# To bring it back, uncomment this route and move the entry into posts.json.
-# @app.route('/projects/blackhawks-fix-2026')
-# def blackhawks_fix_2026():
-#     """How to Fix the Chicago Blackhawks — hockey operations analysis."""
-#     related = [p for p in sorted_posts() if p.get('id') != '6'][:3]
-#     mock = load_json(os.path.join(DATA_FOLDER, 'mock_draft_2027.json'), {'picks': []})
-#     return render_template('projects/blackhawks_fix_2026.html', related=related, mock=mock)
+@app.route('/projects/blackhawks-fix-2026')
+def blackhawks_fix_2026():
+    """How to Fix the Chicago Blackhawks — hockey operations analysis."""
+    related = [p for p in sorted_posts() if p.get('id') != '6'][:3]
+    mock = load_json(os.path.join(DATA_FOLDER, 'mock_draft_2027.json'), {'picks': []})
+    return render_template('projects/blackhawks_fix_2026.html', related=related, mock=mock)
 
 
 # HIDDEN: Yankees project is off the site. Its blog entry is saved in

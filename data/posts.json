@@ -54,5 +54,24 @@
     "image": "/static/img/brewers/brewers_card.png",
     "league": "MLB",
     "team": "Brewers"
+  },
+  {
+    "id": "6",
+    "title": "Chicago Blackhawks 2026-2027 Roster Reconstruction",
+    "description": "From development to contention. With Connor Bedard out three to four months after shoulder surgery, a hockey operations proposal to treat 2026-27 as a development year and rebuild the roster in the 2027 offseason: a two-way center so Bedard can move to the wing, a veteran defenseman and physical leadership around the young core, with player cards and a 2027 mock draft.",
+    "date": "November 15, 2026",
+    "project_url": "/projects/blackhawks-fix-2026",
+    "github_url": null,
+    "tags": [
+      "Blackhawks",
+      "Hockey Operations",
+      "Roster Construction",
+      "Trade Targets",
+      "2027 Offseason"
+    ],
+    "category": "hockey",
+    "image": "/static/img/blackhawks/blackhawks_card.png",
+    "league": "NHL",
+    "team": "Blackhawks"
   }
 ]
