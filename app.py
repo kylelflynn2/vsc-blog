@@ -283,6 +283,12 @@ def admin_setup():
 #     return render_template('projects/jordan_walker_2026.html')
 
 
+@app.route('/projects/cole-young-revised-report')
+def cole_young_revised_report():
+    """Cole Young – Revised Player Report (Mariners)."""
+    return render_template('projects/cole_young_revised_2026.html')
+
+
 @app.route('/projects/mariners-player-development-2026')
 def mariners_player_development_2026():
     """2026 Seattle Mariners Player Development Report."""

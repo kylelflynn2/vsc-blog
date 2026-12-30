@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Cole Young – Revised Player Report · Kyle Flynn{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* Notebook / Google Docs-style analyst report (matches the Mariners and Brewers reports) */
+    :root {
+        --doc-bg: #F1F3F4;
+        --doc-ink: #202124;
+        --doc-gray: #5F6368;
+        --doc-rule: #BDBDBD;
+        --doc-cell: #F3F3F3;
+        --doc-font: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    }
+    body { background: var(--doc-bg); }
+
+    .doc-wrap { padding: 2rem 1rem 3rem; }
+    .doc-page {
+        max-width: 816px; margin: 0 auto; background: #fff; color: var(--doc-ink);
+        padding: 72px 80px 80px; font-family: var(--doc-font);
+        box-shadow: 0 1px 3px rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+    }
+
+    .cy-note { font-size: 0.88rem; font-style: italic; color: var(--doc-gray); margin: 0 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--doc-rule); }
+    .cy h1 { font-family: var(--doc-font); font-weight: 700; font-size: 1.75rem; line-height: 1.25; color: #000; margin: 0 0 1rem; }
+    .cy h2 { font-family: var(--doc-font); font-weight: 700; font-size: 1.1rem; color: #000; margin: 1.75rem 0 0.6rem; }
+    .cy p, .cy li { font-family: var(--doc-font); font-size: 0.95rem; line-height: 1.6; color: var(--doc-ink); }
+    .cy p { margin: 0 0 0.9rem; }
+    .cy strong { color: #000; }
+    .cy ul, .cy ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+    .cy ul { list-style: disc; }
+    .cy ol { list-style: decimal; }
+    .cy li { padding: 0.1rem 0; }
+
+    .cy-table-wrap { overflow-x: auto; margin: 0.5rem 0 1.25rem; }
+    .cy-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .cy-table th, .cy-table td { border: 1px solid var(--doc-rule); padding: 0.4rem 0.55rem; text-align: right; white-space: nowrap; }
+    .cy-table th { background: var(--doc-cell); font-weight: 700; color: #000; }
+    .cy-table th:first-child, .cy-table td:first-child { text-align: left; }
+
+    .cy-swing { margin: 1.5rem 0 1.5rem; }
+    .cy-swing-title { font-size: 0.95rem; font-weight: 700; color: #000; margin-bottom: 0.6rem; text-align: center; }
+    .cy-swing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .cy-swing figure { margin: 0; }
+    .cy-swing img { display: block; width: 100%; height: auto; border: 1px solid var(--doc-rule); }
+    .cy-swing figcaption { font-size: 0.82rem; font-weight: 700; color: #000; text-align: center; margin-top: 0.3rem; }
+
+    .cy-by { margin-top: 2rem; }
+
+    @media (max-width: 900px) {
+        .doc-wrap { padding: 0; }
+        .doc-page { padding: 2rem 1.25rem 2.5rem; box-shadow: none; }
+        .cy-swing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="doc-wrap"><div class="doc-page">
+<article class="cy">
+
+    <p class="cy-note">Given feedback from Scouting Analyst with the Seattle Mariners on my last player reports</p>
+
+    <h1>Cole Young – Revised Player Report</h1>
+
+    <p>In my first Mariners report, I showed that Cole Young struggled against lefties. For this report, I took an approach to dive deeper into why. I looked at five things: the problem, the cause, what he can and can't handle, how he can fix it, and what that fix might cost him. All numbers are from the 2026 regular season, from FanGraphs and Baseball Savant.</p>
+
+    <h2>The problem:</h2>
+    <div class="cy-table-wrap">
+        <table class="cy-table">
+            <thead><tr><th>2026</th><th>PA</th><th>AVG / OBP / SLG</th><th>ISO</th><th>K%</th><th>BB%</th><th>BABIP</th><th>wRC+</th></tr></thead>
+            <tbody>
+                <tr><td>vs RHP</td><td>421</td><td>.258 / .326 / .418</td><td>.161</td><td>15.4%</td><td>7.6%</td><td>.278</td><td>117</td></tr>
+                <tr><td>vs LHP</td><td>217</td><td>.223 / .286 / .310</td><td>.086</td><td>20.3%</td><td>5.5%</td><td>.270</td><td>75</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>The stats show a clear split. Against righties, Young was an above-average hitter (117 wRC+). Against lefties, he was well below average (75 wRC+), and his power was cut almost in half, with his ISO dropping from .161 to .086. He also hit 14 of his 17 home runs off righties. His BABIP was nearly the same against both (.278 vs .270). Statcast says he was a little unlucky against lefties, with a .296 expected wOBA compared with his actual .269, but even his expected numbers against lefties fall well short of his .316 expected wOBA for the full season. So luck explains only a small part of the gap.</p>
+
+    <h2>The cause:</h2>
+    <p>The biggest difference shows up in the type of contact he makes. Against lefties, he hits a lot more ground balls:</p>
+    <ul>
+        <li>Ground ball rate: 38.3% vs righties, 47.1% vs lefties</li>
+        <li>Line drive rate: 20.9% vs righties, 16.3% vs lefties</li>
+        <li>Home runs per fly ball: 10.9% vs righties, 5.4% vs lefties</li>
+        <li>Hard contact rate (FanGraphs): about the same, 32.5% vs righties and 32.9% vs lefties</li>
+    </ul>
+    <p>That tells me he is still hitting the ball hard against lefties, but he is driving it into the ground instead of in the air.</p>
+    <p>I don't believe his swing path is the problem. When I broke down his swing frame by frame, it presents as very linear and direct. His back side drops and his head stays quiet from load to contact. Statcast's bat tracking backs that up:</p>
+    <ul>
+        <li>Swing path tilt: 28 degrees, which is on the flat side. The flattest in MLB are 23 to 24 degrees and the steepest are 40 to 45.</li>
+        <li>Attack angle: 6 degrees, down from 8 in 2025. The lowest in the league are 1 to 3 degrees.</li>
+        <li>Swing length: 6.9 feet, with a bat speed of 71.5 mph. Only 21.6% of his swings reach 75 mph.</li>
+    </ul>
+
+    <div class="cy-swing">
+        <div class="cy-swing-title">Cole Young's swing, from start to finish</div>
+        <div class="cy-swing-grid">
+            <figure><img src="{{ url_for('static', filename='img/mariners/cole_young/swing_1.jpg') }}" alt="Cole Young swing, frame 1: start of swing" loading="lazy"><figcaption>1. Start of Swing</figcaption></figure>
+            <figure><img src="{{ url_for('static', filename='img/mariners/cole_young/swing_2.jpg') }}" alt="Cole Young swing, frame 2: rotation" loading="lazy"><figcaption>2. Rotation</figcaption></figure>
+            <figure><img src="{{ url_for('static', filename='img/mariners/cole_young/swing_3.jpg') }}" alt="Cole Young swing, frame 3: linear plane" loading="lazy"><figcaption>3. Linear Plane</figcaption></figure>
+            <figure><img src="{{ url_for('static', filename='img/mariners/cole_young/swing_4.jpg') }}" alt="Cole Young swing, frame 4: contact and extension" loading="lazy"><figcaption>4. Contact / Extension</figcaption></figure>
+            <figure><img src="{{ url_for('static', filename='img/mariners/cole_young/swing_5.jpg') }}" alt="Cole Young swing, frame 5: finish" loading="lazy"><figcaption>5. Finish</figcaption></figure>
+        </div>
+    </div>
+
+    <p>A short, flat swing like his usually holds up well against same-side pitching, because it stays in the zone longer. Where I believe he breaks down is his contact point. Lefties attack left-handed hitters with breaking balls that move away from them. When he meets those pitches too far out front with a low attack angle, he rolls over them and hits ground balls. The stats back this up. Against breaking balls from lefties, which made up 293 of the 824 pitches he saw from left-handed pitchers, he hit .143 with a .243 slugging percentage and a .215 wOBA. His expected wOBA on those pitches was only .231, so the results were earned, not unlucky. He also whiffed on 37.8% of his swings against them, compared with 22.0% against all pitches from lefties and 19.6% for his full season. His plate discipline points the same way. His chase rate went from 23.3% in 2025 to 30.4% in 2026, and against lefties he strikes out more (20.3% vs 15.4% against righties) and walks less (5.5% vs 7.6%).</p>
+
+    <h2>What he can and can't handle:</h2>
+    <ul>
+        <li><strong>Fastballs:</strong> This is where he improved the most. His wOBA against four-seamers went from .255 to .315, and pitchers responded by throwing him fewer of them (42.0% down to 33.2%).</li>
+        <li><strong>Sliders:</strong> This is where he took a step back. His wOBA against sliders dropped from .334 in 2025 to .273 in 2026, and sliders made up 20.2% of the pitches he saw.</li>
+        <li><strong>Breaking balls from lefties:</strong> This is his biggest weakness. He hit .143 against them with a .100 ISO, a .195 BABIP and a 37.8% whiff rate.</li>
+    </ul>
+
+    <h2>Recommendation:</h2>
+    <ol>
+        <li><strong>Keep his swing path.</strong> His swing is an asset, and changing it could cost him the progress he made against fastballs.</li>
+        <li><strong>Let breaking balls travel.</strong> I would have him work on hitting them deeper in the zone and driving them to the opposite field. Offset-bat work and opposite-field rounds against a left-handed breaking ball machine would help train that.</li>
+        <li><strong>Stop chasing against lefties.</strong> He should lay off sliders that start in the zone and break off the plate, and work to get his chase rate back toward his 23.3% from 2025.</li>
+    </ol>
+    <p>If these adjustments work, I would expect to see his ground ball rate against lefties closer to his 38.3% against righties, his ISO against lefties above .120, and his chase rate under 27% in 2027.</p>
+
+    <h2>The tradeoff:</h2>
+    <p>Letting the ball travel deeper against lefties could cost him some of the pull power he has against righties, which is where 14 of his 17 home runs came from. That's why I would focus on his approach and timing against lefties instead of changing his swing. Raising his attack angle above 6 degrees to get more lift is another option, but it could lead to more swings and misses on high fastballs, the pitch he improved on most. With the MLB lockout giving him extra time this offseason, he has a real opportunity to work on it.</p>
+
+    <h2>Conclusion:</h2>
+    <p>Overall, I don't believe Young needs a new swing. He needs a better contact point and a tighter strike zone against lefties. If he can turn more of those ground balls into line drives to the opposite field, he can become a more complete, all-around hitter in 2027, one who produces against both righties and lefties to go along with his Gold Glove defense.</p>
+
+    <p class="cy-by">- By: Kyle Flynn</p>
+
+</article>
+</div></div>
+{% endblock %}

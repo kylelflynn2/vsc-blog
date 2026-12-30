@@ -1,5 +1,23 @@
 [
   {
+    "id": "9",
+    "title": "Cole Young – Revised Player Report",
+    "description": "In my first Mariners report, I showed that Cole Young struggled against lefties. For this report, I took an approach to dive deeper into why. I looked at five things: the problem, the cause, what he can and can't handle, how he can fix it, and what that fix might cost him.",
+    "date": "December 29, 2026",
+    "project_url": "/projects/cole-young-revised-report",
+    "github_url": null,
+    "tags": [
+      "Mariners",
+      "Cole Young",
+      "Player Development",
+      "Statcast"
+    ],
+    "category": "baseball",
+    "image": "/static/img/mariners/cole_young/swing_3.jpg",
+    "league": "MLB",
+    "team": "Mariners"
+  },
+  {
     "id": "8",
     "title": "2026 Seattle Mariners Player Development Report",
     "description": "The Mariners fell from 90 wins to 76, but a losing season can still show which players are getting better. One question each for Emerson Hancock, Dominic Canzone and Cole Young, the data to answer it, and a recommendation for 2027.",
